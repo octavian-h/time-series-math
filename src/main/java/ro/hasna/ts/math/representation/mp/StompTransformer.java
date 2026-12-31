@@ -18,6 +18,7 @@ package ro.hasna.ts.math.representation.mp;
 import ro.hasna.ts.math.stat.BothWaySummaryStatistics;
 import ro.hasna.ts.math.type.MatrixProfile;
 
+import java.io.Serial;
 import java.util.function.Predicate;
 
 
@@ -32,6 +33,7 @@ import java.util.function.Predicate;
  * @since 0.17
  */
 public class StompTransformer extends SelfJoinAbstractMatrixProfileTransformer {
+    @Serial
     private static final long serialVersionUID = 2910211807207716085L;
 
     public StompTransformer(int window) {

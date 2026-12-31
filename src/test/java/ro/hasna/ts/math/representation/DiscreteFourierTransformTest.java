@@ -15,10 +15,10 @@
  */
 package ro.hasna.ts.math.representation;
 
-import org.apache.commons.math3.complex.Complex;
-import org.apache.commons.math3.transform.DftNormalization;
-import org.apache.commons.math3.transform.FastFourierTransformer;
-import org.apache.commons.math3.transform.TransformType;
+import org.hipparchus.complex.Complex;
+import org.hipparchus.transform.DftNormalization;
+import org.hipparchus.transform.FastFourierTransformer;
+import org.hipparchus.transform.TransformType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -31,10 +31,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
-
-import java.util.Arrays;
-import java.util.stream.Collectors;
-
 
 @MockitoSettings(strictness = Strictness.WARN)
 @ExtendWith(MockitoExtension.class)
@@ -74,6 +70,13 @@ public class DiscreteFourierTransformTest {
     }
 
     @Test
+    public void testTransformRealCoefficients() {
+        double[] result = new DiscreteFourierTransform().transform(new double[]{1, 2, 3, 4});
+
+        Assertions.assertArrayEquals(new double[]{2.5, Math.sqrt(2), 1}, result, 1e-12);
+    }
+
+    @Test
     public void reverseTransform() {
         double[] v = {1, 2, 2, 5, 50, 25, 18, 0};
         double[] v2 = {4, 3, 2, 1, 0, 0, 0, 0};
@@ -84,8 +87,12 @@ public class DiscreteFourierTransformTest {
             transformA[i] = transformA[i].multiply(transformB[i]);
         }
         Complex[] reverse = fft.transform(transformA, TransformType.INVERSE);
-        System.out.println(Arrays.toString(reverse));
-        System.out.println(Arrays.stream(reverse).map(Complex::abs).collect(Collectors.toList()));
+        double[] expected = {65, 29, 16, 31, 221, 262, 252, 154};
+        Assertions.assertEquals(expected.length, reverse.length);
+        for (int i = 0; i < expected.length; i++) {
+            Assertions.assertEquals(expected[i], reverse[i].getReal(), TimeSeriesPrecision.EPSILON);
+            Assertions.assertEquals(0, reverse[i].getImaginary(), TimeSeriesPrecision.EPSILON);
+        }
     }
 
     @Test

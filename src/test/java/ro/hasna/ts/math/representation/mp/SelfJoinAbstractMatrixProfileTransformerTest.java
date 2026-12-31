@@ -15,10 +15,11 @@
  */
 package ro.hasna.ts.math.representation.mp;
 
-import org.apache.commons.math3.exception.NumberIsTooSmallException;
+import org.hipparchus.exception.MathIllegalArgumentException;
 import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.type.MatrixProfile;
 
+import java.io.Serial;
 import java.util.function.Predicate;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -28,7 +29,8 @@ public class SelfJoinAbstractMatrixProfileTransformerTest {
 
     @Test
     public void constructor_withSmallWindow() {
-        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> new SelfJoinAbstractMatrixProfileTransformer(3) {
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new SelfJoinAbstractMatrixProfileTransformer(3) {
+            @Serial
             private static final long serialVersionUID = 7691413957352355633L;
 
             @Override
@@ -46,7 +48,8 @@ public class SelfJoinAbstractMatrixProfileTransformerTest {
 
     @Test
     public void constructor_withSmallExclusionZonePercentage() {
-        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> new SelfJoinAbstractMatrixProfileTransformer(4, 0.1, false) {
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new SelfJoinAbstractMatrixProfileTransformer(4, 0.1, false) {
+            @Serial
             private static final long serialVersionUID = -932685352427204784L;
 
             @Override
@@ -64,9 +67,10 @@ public class SelfJoinAbstractMatrixProfileTransformerTest {
 
     @Test
     public void transform_withSmallInput() {
-        Throwable exception = assertThrows(NumberIsTooSmallException.class, () ->
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () ->
 
                 new SelfJoinAbstractMatrixProfileTransformer(4) {
+                    @Serial
                     private static final long serialVersionUID = -2772945411191715308L;
 
                     @Override

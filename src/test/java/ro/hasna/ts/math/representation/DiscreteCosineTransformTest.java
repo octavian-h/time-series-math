@@ -15,9 +15,10 @@
  */
 package ro.hasna.ts.math.representation;
 
-import org.apache.commons.math3.transform.FastCosineTransformer;
-import org.apache.commons.math3.transform.TransformType;
+import org.hipparchus.transform.FastCosineTransformer;
+import org.hipparchus.transform.TransformType;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -64,5 +65,12 @@ public class DiscreteCosineTransformTest {
         discreteCosineTransform.transform(v);
 
         Mockito.verify(fastCosineTransformer).transform(v, TransformType.FORWARD);
+    }
+
+    @Test
+    public void testTransformRealCoefficients() {
+        double[] result = new DiscreteCosineTransform().transform(new double[]{1, 2, 3, 4, 5});
+
+        Assertions.assertArrayEquals(new double[]{12, -2 - Math.sqrt(2), 0}, result, 1e-12);
     }
 }

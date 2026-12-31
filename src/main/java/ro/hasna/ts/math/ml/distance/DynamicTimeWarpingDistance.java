@@ -15,12 +15,14 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.apache.commons.math3.exception.OutOfRangeException;
-import org.apache.commons.math3.util.FastMath;
+import org.hipparchus.exception.MathIllegalArgumentException;
+import org.hipparchus.util.FastMath;
 import ro.hasna.ts.math.exception.ArrayLengthIsTooSmallException;
 import ro.hasna.ts.math.exception.util.LocalizableMessages;
 import ro.hasna.ts.math.normalization.Normalizer;
 import ro.hasna.ts.math.normalization.ZNormalizer;
+
+import java.io.Serial;
 
 /**
  * Calculates the distance between two vectors using Dynamic Time Warping.
@@ -32,6 +34,7 @@ import ro.hasna.ts.math.normalization.ZNormalizer;
  * @since 0.10
  */
 public class DynamicTimeWarpingDistance implements GenericDistanceMeasure<double[]> {
+    @Serial
     private static final long serialVersionUID = 1154818905340336905L;
     private final double radiusPercentage;
     private final Normalizer normalizer;
@@ -45,11 +48,11 @@ public class DynamicTimeWarpingDistance implements GenericDistanceMeasure<double
      *
      * @param radiusPercentage Sakoe-Chiba Band width used to constraint the warping window
      * @param normalizer       the normalizer (it can be null if the values were normalized)
-     * @throws OutOfRangeException if radiusPercentage is outside the interval [0, 1]
+     * @throws MathIllegalArgumentException if radiusPercentage is outside the interval [0, 1]
      */
     public DynamicTimeWarpingDistance(double radiusPercentage, Normalizer normalizer) {
         if (radiusPercentage < 0 || radiusPercentage > 1) {
-            throw new OutOfRangeException(LocalizableMessages.OUT_OF_RANGE_BOTH_INCLUSIVE, radiusPercentage, 0, 1);
+            throw new MathIllegalArgumentException(LocalizableMessages.OUT_OF_RANGE_BOTH_INCLUSIVE, radiusPercentage, 0, 1);
         }
 
         this.radiusPercentage = radiusPercentage;
@@ -248,15 +251,13 @@ public class DynamicTimeWarpingDistance implements GenericDistanceMeasure<double
                 lower[i - w] = v[lowerQueue[lowerHead]];
             }
             if (v[i] > v[i - 1]) {
-                upperTail--;
-                while (upperTail > upperHead && v[i] > v[upperQueue[upperTail - 1]]) {
+                do {
                     upperTail--;
-                }
+                } while (upperTail > upperHead && v[i] > v[upperQueue[upperTail - 1]]);
             } else {
-                lowerTail--;
-                while (lowerTail > lowerHead && v[i] < v[lowerQueue[lowerTail - 1]]) {
+                do {
                     lowerTail--;
-                }
+                } while (lowerTail > lowerHead && v[i] < v[lowerQueue[lowerTail - 1]]);
             }
             upperQueue[upperTail++] = i;
             lowerQueue[lowerTail++] = i;

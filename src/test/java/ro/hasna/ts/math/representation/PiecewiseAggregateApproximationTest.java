@@ -15,7 +15,7 @@
  */
 package ro.hasna.ts.math.representation;
 
-import org.apache.commons.math3.exception.NumberIsTooSmallException;
+import org.hipparchus.exception.MathIllegalArgumentException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.exception.ArrayLengthIsTooSmallException;
@@ -29,19 +29,22 @@ public class PiecewiseAggregateApproximationTest {
 
     @Test
     public void testConstructor() {
-        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> new PiecewiseAggregateApproximation(0));
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new PiecewiseAggregateApproximation(0));
         assertThat(exception.getMessage()).contains("0 is smaller than the minimum (1)");
     }
 
     @Test
     public void testTransformMoreSegmentsThanValues() {
-        Throwable exception = assertThrows(ArrayLengthIsTooSmallException.class, () -> {
+        ArrayLengthIsTooSmallException exception = assertThrows(ArrayLengthIsTooSmallException.class, () -> {
 
             PiecewiseAggregateApproximation paa = new PiecewiseAggregateApproximation(4);
             double[] v = {1, 2, 3};
 
             paa.transform(v);
         });
+        Assertions.assertEquals(3, exception.getArgument().intValue());
+        Assertions.assertEquals(4, exception.getMin().intValue());
+        Assertions.assertTrue(exception.getBoundIsAllowed());
         assertThat(exception.getMessage()).contains("3 is smaller than the minimum (4)");
     }
 

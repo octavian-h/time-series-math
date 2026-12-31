@@ -5,7 +5,8 @@
 [![Maven Central](https://img.shields.io/maven-central/v/ro.hasna.ts/time-series-math)](https://central.sonatype.com/artifact/ro.hasna.ts/time-series-math)
 
 ## Overview ##
-The goal of this library is to provide optimised algorithms for time-series analysis and signal processing.
+
+The goal of this library is to provide optimized algorithms for time-series analysis and signal processing.
 
 ## Features ##
 * Filters:
@@ -46,6 +47,9 @@ The goal of this library is to provide optimised algorithms for time-series anal
     * Complexity Invariant Distance
 
 ## Usage ##
+
+Version 1.0 requires Java 21 or later.
+
 Add the following dependency to your maven project.
 ```xml
 <dependency>
@@ -55,8 +59,24 @@ Add the following dependency to your maven project.
 </dependency>
 ```
 
+### Migrating from 0.x
+
+Version 1.0 replaces Apache Commons Math 3 with Hipparchus 5. Public constructors,
+interfaces and distance adapters that exposed Commons Math types now use the
+corresponding Hipparchus types. Update imports and any code providing those objects.
+Validation errors now use Hipparchus `MathIllegalArgumentException` in place of
+Commons Math's specific argument exception classes. The library's own exceptions,
+including `ArrayLengthIsTooSmallException`, remain available but have new parent
+classes. Hipparchus `MathIllegalArgumentException` is not a subclass of Java's
+`IllegalArgumentException`; update catch clauses accordingly. Recompile consumers
+and review exception handling and serialized objects.
+
 ### Code examples ###
 ```java
+import ro.hasna.ts.math.filter.MovingAverageFilter;
+import ro.hasna.ts.math.ml.distance.DynamicTimeWarpingDistance;
+import ro.hasna.ts.math.normalization.MinMaxNormalizer;
+
 class Test {
     public static void main(String[] args) {
         double[] v1 = {-0.710518, -1.18332, -1.372442, -1.593083, -1.467002, -1.372442, -1.08876, 0.045967, 0.928532, 1.086133, 1.275254, 0.960052, 0.61333, 0.014447, -0.647477, -0.269235, -0.206195, 0.61333, 1.369815, 1.464375, 1.054613, 0.58181, 0.172048, -0.269235};

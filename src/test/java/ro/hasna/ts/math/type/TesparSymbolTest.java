@@ -15,7 +15,7 @@
  */
 package ro.hasna.ts.math.type;
 
-import org.apache.commons.math3.exception.NotPositiveException;
+import org.hipparchus.exception.MathIllegalArgumentException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
@@ -28,7 +28,7 @@ public class TesparSymbolTest {
 
     @Test
     public void testConstructorException() {
-        Throwable exception = assertThrows(NotPositiveException.class, () -> new TesparSymbol(10, 3, -5.5));
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new TesparSymbol(10, 3, -5.5));
         assertThat(exception.getMessage()).contains("-5.5 is smaller than the minimum (0)");
     }
 

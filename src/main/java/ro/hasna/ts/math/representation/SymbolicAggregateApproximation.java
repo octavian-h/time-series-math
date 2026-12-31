@@ -15,9 +15,12 @@
  */
 package ro.hasna.ts.math.representation;
 
+import lombok.Getter;
 import ro.hasna.ts.math.distribution.NormalDistributionDivider;
 import ro.hasna.ts.math.normalization.Normalizer;
 import ro.hasna.ts.math.normalization.ZNormalizer;
+
+import java.io.Serial;
 
 /**
  * Implements the Symbolic Aggregate Approximation (SAX) algorithm.
@@ -30,9 +33,11 @@ import ro.hasna.ts.math.normalization.ZNormalizer;
  * @since 0.5
  */
 public class SymbolicAggregateApproximation implements GenericTransformer<double[], int[]> {
+    @Serial
     private static final long serialVersionUID = -2951279057715694424L;
     private final PiecewiseAggregateApproximation paa;
     private final Normalizer normalizer;
+    @Getter
     private final double[] breakpoints;
 
     /**
@@ -106,9 +111,5 @@ public class SymbolicAggregateApproximation implements GenericTransformer<double
         }
 
         return result;
-    }
-
-    public double[] getBreakpoints() {
-        return breakpoints;
     }
 }

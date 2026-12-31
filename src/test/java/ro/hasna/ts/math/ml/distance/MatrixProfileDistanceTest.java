@@ -15,8 +15,8 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.apache.commons.math3.ml.distance.EuclideanDistance;
-import org.apache.commons.math3.util.FastMath;
+import org.hipparchus.distance.EuclideanDistance;
+import org.hipparchus.util.FastMath;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -44,13 +44,13 @@ public class MatrixProfileDistanceTest {
     }
 
     @Test
-    public void testTriangleInequality() throws Exception {
+    public void testTriangleInequality() {
         new DistanceTester().withGenericDistanceMeasure(distance)
                 .testTriangleInequality();
     }
 
     @Test
-    public void testEquality() throws Exception {
+    public void testEquality() {
         new DistanceTester().withGenericDistanceMeasure(distance)
                 .testEquality();
     }

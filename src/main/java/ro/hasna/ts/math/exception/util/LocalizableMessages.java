@@ -15,13 +15,13 @@
  */
 package ro.hasna.ts.math.exception.util;
 
-import org.apache.commons.math3.exception.util.DummyLocalizable;
-import org.apache.commons.math3.exception.util.Localizable;
+import org.hipparchus.exception.DummyLocalizable;
+import org.hipparchus.exception.Localizable;
 
 /**
  * Class for localized messages formats used in exceptions messages.
  *
- * @see org.apache.commons.math3.exception.util.LocalizedFormats
+ * @see org.hipparchus.exception.LocalizedCoreFormats
  */
 public class LocalizableMessages {
     public static final Localizable NUMBER_NOT_DIVISIBLE_WITH = new DummyLocalizable("{0} is not divisible with {1}");

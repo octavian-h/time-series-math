@@ -18,6 +18,7 @@ package ro.hasna.ts.math.ml.distance;
 import ro.hasna.ts.math.representation.mp.MatrixProfileTransformer;
 import ro.hasna.ts.math.type.FullMatrixProfile;
 
+import java.io.Serial;
 import java.util.Comparator;
 import java.util.PriorityQueue;
 
@@ -32,6 +33,7 @@ import java.util.PriorityQueue;
  * @since 0.17
  */
 public class MatrixProfileDistance implements GenericDistanceMeasure<double[]> {
+    @Serial
     private static final long serialVersionUID = -2290780320746907899L;
     private final MatrixProfileTransformer matrixProfileTransformer;
     private final double kPercentage;

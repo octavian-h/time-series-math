@@ -15,9 +15,11 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.apache.commons.math3.util.FastMath;
-import org.apache.commons.math3.util.Precision;
+import org.hipparchus.util.FastMath;
+import org.hipparchus.util.Precision;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
+
+import java.io.Serial;
 
 /**
  * Calculates the distance between two vectors using Edit Distance on Real Sequence.
@@ -34,6 +36,7 @@ import ro.hasna.ts.math.util.TimeSeriesPrecision;
  * @since 0.10
  */
 public class RealSequenceEditDistance implements GenericDistanceMeasure<double[]> {
+    @Serial
     private static final long serialVersionUID = -373272813771443967L;
     private final double epsilon;
     private final double radiusPercentage;

@@ -15,8 +15,10 @@
  */
 package ro.hasna.ts.math.normalization;
 
-import org.apache.commons.math3.stat.descriptive.moment.Mean;
-import org.apache.commons.math3.stat.descriptive.moment.StandardDeviation;
+import org.hipparchus.stat.descriptive.moment.Mean;
+import org.hipparchus.stat.descriptive.moment.StandardDeviation;
+
+import java.io.Serial;
 
 /**
  * Implements the ZNormalizer algorithm that use mean and standard deviation for data normalization.
@@ -25,6 +27,7 @@ import org.apache.commons.math3.stat.descriptive.moment.StandardDeviation;
  * @since 0.5
  */
 public class ZNormalizer implements Normalizer {
+    @Serial
     private static final long serialVersionUID = 6446811014325682141L;
     private final Mean mean;
     private final StandardDeviation standardDeviation;

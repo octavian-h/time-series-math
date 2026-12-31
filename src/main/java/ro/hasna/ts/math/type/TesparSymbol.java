@@ -16,7 +16,8 @@
 package ro.hasna.ts.math.type;
 
 import lombok.Data;
-import org.apache.commons.math3.exception.NotPositiveException;
+import org.hipparchus.exception.LocalizedCoreFormats;
+import org.hipparchus.exception.MathIllegalArgumentException;
 
 @Data
 public class TesparSymbol {
@@ -36,7 +37,7 @@ public class TesparSymbol {
         this.duration = duration;
         this.shape = shape;
         if (amplitude < 0) {
-            throw new NotPositiveException(amplitude);
+            throw new MathIllegalArgumentException(LocalizedCoreFormats.NUMBER_TOO_SMALL, amplitude, 0);
         }
         this.amplitude = amplitude;
     }

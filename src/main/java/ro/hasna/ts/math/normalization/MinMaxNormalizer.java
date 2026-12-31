@@ -15,7 +15,11 @@
  */
 package ro.hasna.ts.math.normalization;
 
-import org.apache.commons.math3.exception.NumberIsTooLargeException;
+import org.hipparchus.exception.LocalizedCoreFormats;
+import org.hipparchus.exception.MathIllegalArgumentException;
+
+import java.io.Serial;
+
 
 /**
  * Implements the min-max normalization algorithm that maps the original data to a new interval.
@@ -23,6 +27,7 @@ import org.apache.commons.math3.exception.NumberIsTooLargeException;
  * @since 0.12
  */
 public class MinMaxNormalizer implements Normalizer {
+    @Serial
     private static final long serialVersionUID = 2822371561555309746L;
     private final double min;
     private final double max;
@@ -39,11 +44,11 @@ public class MinMaxNormalizer implements Normalizer {
      *
      * @param min the new minimum value
      * @param max the new maximum value
-     * @throws NumberIsTooLargeException if min is bigger than max
+     * @throws MathIllegalArgumentException if min is bigger than max
      */
     public MinMaxNormalizer(double min, double max) {
         if (min > max) {
-            throw new NumberIsTooLargeException(min, max, true);
+            throw new MathIllegalArgumentException(LocalizedCoreFormats.NUMBER_TOO_LARGE, min, max);
         }
 
         this.min = min;

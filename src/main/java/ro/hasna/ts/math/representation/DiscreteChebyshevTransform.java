@@ -15,11 +15,13 @@
  */
 package ro.hasna.ts.math.representation;
 
-import org.apache.commons.math3.complex.Complex;
-import org.apache.commons.math3.transform.DftNormalization;
-import org.apache.commons.math3.transform.FastFourierTransformer;
-import org.apache.commons.math3.transform.TransformType;
-import org.apache.commons.math3.util.FastMath;
+import org.hipparchus.complex.Complex;
+import org.hipparchus.transform.DftNormalization;
+import org.hipparchus.transform.FastFourierTransformer;
+import org.hipparchus.transform.TransformType;
+import org.hipparchus.util.FastMath;
+
+import java.io.Serial;
 
 /**
  * Implements the Discrete Chebyshev Transformation using {@link FastFourierTransformer}.
@@ -27,6 +29,7 @@ import org.apache.commons.math3.util.FastMath;
  * @since 0.7
  */
 public class DiscreteChebyshevTransform implements GenericTransformer<double[], double[]> {
+    @Serial
     private static final long serialVersionUID = 574122627898745036L;
     private final FastFourierTransformer fourierTransformer;
 

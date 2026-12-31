@@ -15,7 +15,9 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.apache.commons.math3.util.FastMath;
+import org.hipparchus.util.FastMath;
+
+import java.io.Serial;
 
 /**
  * Calculates the distance between two vectors using Edit Distance with Real Penalty.
@@ -28,6 +30,7 @@ import org.apache.commons.math3.util.FastMath;
  * @since 0.10
  */
 public class RealPenaltyEditDistance implements GenericDistanceMeasure<double[]> {
+    @Serial
     private static final long serialVersionUID = 7419503714378886631L;
     private final double gap;
     private final double radiusPercentage;

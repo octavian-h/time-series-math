@@ -15,20 +15,27 @@
  */
 package ro.hasna.ts.math.exception;
 
-import org.apache.commons.math3.exception.MathIllegalNumberException;
-import org.apache.commons.math3.exception.util.Localizable;
+import lombok.Getter;
+import org.hipparchus.exception.Localizable;
+import org.hipparchus.exception.MathIllegalArgumentException;
 import ro.hasna.ts.math.exception.util.LocalizableMessages;
+
+import java.io.Serial;
 
 /**
  * Exception to be thrown when a number is not divisible with a given factor.
  *
  * @since 0.3
  */
-public class NumberIsNotDivisibleException extends MathIllegalNumberException {
+public class NumberIsNotDivisibleException extends MathIllegalArgumentException {
+    @Serial
     private static final long serialVersionUID = -3573144648031073903L;
+    @Getter
+    private final Number argument;
     /**
      * The factor for the number.
      */
+    @Getter
     private final Integer factor;
 
     /**
@@ -53,13 +60,7 @@ public class NumberIsNotDivisibleException extends MathIllegalNumberException {
                                          Number wrong,
                                          Integer factor) {
         super(specific, wrong, factor);
+        this.argument = wrong;
         this.factor = factor;
-    }
-
-    /**
-     * @return the factor
-     */
-    public Integer getFactor() {
-        return factor;
     }
 }

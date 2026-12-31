@@ -15,8 +15,10 @@
  */
 package ro.hasna.ts.math.exception;
 
-import org.apache.commons.math3.exception.MathIllegalStateException;
+import org.hipparchus.exception.MathIllegalStateException;
 import ro.hasna.ts.math.exception.util.LocalizableMessages;
+
+import java.io.Serial;
 
 /**
  * Exception to be thrown when an async task is canceled.
@@ -24,6 +26,7 @@ import ro.hasna.ts.math.exception.util.LocalizableMessages;
  * @since 0.17
  */
 public class CancellationException extends MathIllegalStateException {
+    @Serial
     private static final long serialVersionUID = 8488577710717564366L;
 
     public CancellationException() {

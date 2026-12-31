@@ -15,10 +15,12 @@
  */
 package ro.hasna.ts.math.representation;
 
-import org.apache.commons.math3.complex.Complex;
-import org.apache.commons.math3.transform.DftNormalization;
-import org.apache.commons.math3.transform.FastFourierTransformer;
-import org.apache.commons.math3.transform.TransformType;
+import org.hipparchus.complex.Complex;
+import org.hipparchus.transform.DftNormalization;
+import org.hipparchus.transform.FastFourierTransformer;
+import org.hipparchus.transform.TransformType;
+
+import java.io.Serial;
 
 /**
  * Implements the Discrete Fourier Transformation using {@link FastFourierTransformer}.
@@ -26,6 +28,7 @@ import org.apache.commons.math3.transform.TransformType;
  * @since 0.5
  */
 public class DiscreteFourierTransform implements GenericTransformer<double[], double[]> {
+    @Serial
     private static final long serialVersionUID = -9081297024486191358L;
     private final FastFourierTransformer fourierTransformer;
 
@@ -62,10 +65,10 @@ public class DiscreteFourierTransform implements GenericTransformer<double[], do
         int outputLength = (powerOfTwo >> 1) + 1;
         double[] result = new double[outputLength];
         double k = 2.0 / initialLength;
-        result[0] = complexes[0].divide(initialLength).abs();
+        result[0] = complexes[0].divide(initialLength).norm();
         for (int i = 1; i < outputLength && i < complexes.length; i++) {
             // multiply the values with 2/N
-            result[i] = complexes[i].multiply(k).abs();
+            result[i] = complexes[i].multiply(k).norm();
         }
         return result;
     }

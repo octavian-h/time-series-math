@@ -15,12 +15,15 @@
  */
 package ro.hasna.ts.math.exception;
 
-import org.apache.commons.math3.exception.util.Localizable;
+import org.hipparchus.exception.Localizable;
+
+import java.io.Serial;
 
 /**
  * @since 0.3
  */
 public class ArrayLengthIsNotDivisibleException extends NumberIsNotDivisibleException {
+    @Serial
     private static final long serialVersionUID = 1652407890465175618L;
 
     /**

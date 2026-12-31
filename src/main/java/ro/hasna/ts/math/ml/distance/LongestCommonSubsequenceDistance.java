@@ -15,10 +15,12 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.apache.commons.math3.exception.OutOfRangeException;
-import org.apache.commons.math3.util.FastMath;
-import org.apache.commons.math3.util.Precision;
+import org.hipparchus.exception.MathIllegalArgumentException;
+import org.hipparchus.util.FastMath;
+import org.hipparchus.util.Precision;
 import ro.hasna.ts.math.exception.util.LocalizableMessages;
+
+import java.io.Serial;
 
 /**
  * Calculates the distance between two vectors using Longest Common Subsequence.
@@ -31,6 +33,7 @@ import ro.hasna.ts.math.exception.util.LocalizableMessages;
  * @since 0.7
  */
 public class LongestCommonSubsequenceDistance implements GenericDistanceMeasure<double[]> {
+    @Serial
     private static final long serialVersionUID = 4542559569313251930L;
     private final double epsilon;
     private final double radiusPercentage;
@@ -40,12 +43,12 @@ public class LongestCommonSubsequenceDistance implements GenericDistanceMeasure<
      *
      * @param epsilon          the maximum absolute difference between two values that are considered equal
      * @param radiusPercentage Sakoe-Chiba Band width used to constraint the searching window
-     * @throws OutOfRangeException if radiusPercentage is outside the interval [0, 1]
+     * @throws MathIllegalArgumentException if radiusPercentage is outside the interval [0, 1]
      */
     public LongestCommonSubsequenceDistance(double epsilon, double radiusPercentage) {
         this.epsilon = epsilon;
         if (radiusPercentage < 0 || radiusPercentage > 1) {
-            throw new OutOfRangeException(LocalizableMessages.OUT_OF_RANGE_BOTH_INCLUSIVE, radiusPercentage, 0, 1);
+            throw new MathIllegalArgumentException(LocalizableMessages.OUT_OF_RANGE_BOTH_INCLUSIVE, radiusPercentage, 0, 1);
         }
 
         this.radiusPercentage = radiusPercentage;

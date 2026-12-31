@@ -15,7 +15,7 @@
  */
 package ro.hasna.ts.math.representation.mp;
 
-import org.apache.commons.math3.exception.NumberIsTooSmallException;
+import org.hipparchus.exception.MathIllegalArgumentException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.type.FullMatrixProfile;
@@ -29,13 +29,13 @@ public class MatrixProfileTransformerTest {
 
     @Test
     public void constructor_withSmallWindow() {
-        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> new MatrixProfileTransformer(0));
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new MatrixProfileTransformer(0));
         assertThat(exception.getMessage()).contains("0 is smaller than the minimum (1)");
     }
 
     @Test
     public void transform_withSmallInput() {
-        Throwable exception = assertThrows(NumberIsTooSmallException.class, () ->
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () ->
 
                 new MatrixProfileTransformer(4).transform(new double[5], new double[3]));
         assertThat(exception.getMessage()).contains("3 is smaller than the minimum (4)");
@@ -43,7 +43,7 @@ public class MatrixProfileTransformerTest {
 
     @Test
     public void fullJoinTransform_withSmallInput() {
-        Throwable exception = assertThrows(NumberIsTooSmallException.class, () ->
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () ->
 
                 new MatrixProfileTransformer(4).fullJoinTransform(new double[5], new double[3]));
         assertThat(exception.getMessage()).contains("3 is smaller than the minimum (4)");

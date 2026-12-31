@@ -15,7 +15,7 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.apache.commons.math3.exception.OutOfRangeException;
+import org.hipparchus.exception.MathIllegalArgumentException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -47,30 +47,30 @@ public class LongestCommonSubsequenceDistanceTest {
 
     @Test
     public void testConstructor1() {
-        Throwable exception = assertThrows(OutOfRangeException.class, () -> new LongestCommonSubsequenceDistance(0.1, 2));
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new LongestCommonSubsequenceDistance(0.1, 2));
         assertThat(exception.getMessage()).contains("2 out of [0, 1] range");
     }
 
     @Test
     public void testConstructor2() {
-        Throwable exception = assertThrows(OutOfRangeException.class, () -> new LongestCommonSubsequenceDistance(0.1, -0.5));
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new LongestCommonSubsequenceDistance(0.1, -0.5));
         assertThat(exception.getMessage()).contains("-0.5 out of [0, 1] range");
     }
 
     @Test
-    public void testTriangleInequality() throws Exception {
+    public void testTriangleInequality() {
         new DistanceTester().withGenericDistanceMeasure(distance)
                 .testTriangleInequality();
     }
 
     @Test
-    public void testEquality() throws Exception {
+    public void testEquality() {
         new DistanceTester().withGenericDistanceMeasure(distance)
                 .testEquality();
     }
 
     @Test
-    public void testOverflow() throws Exception {
+    public void testOverflow() {
         new DistanceTester().withGenericDistanceMeasure(distance)
                 .withVectorLength(128)
                 .withCutOffValue(0.96875)

@@ -15,14 +15,17 @@
  */
 package ro.hasna.ts.math.representation;
 
-import org.apache.commons.math3.exception.NumberIsTooSmallException;
-import org.apache.commons.math3.fitting.AbstractCurveFitter;
-import org.apache.commons.math3.fitting.WeightedObservedPoint;
-import org.apache.commons.math3.util.FastMath;
-import org.apache.commons.math3.util.Precision;
+import lombok.Getter;
+import org.hipparchus.exception.LocalizedCoreFormats;
+import org.hipparchus.exception.MathIllegalArgumentException;
+import org.hipparchus.fitting.AbstractCurveFitter;
+import org.hipparchus.fitting.WeightedObservedPoint;
+import org.hipparchus.util.FastMath;
+import org.hipparchus.util.Precision;
 import ro.hasna.ts.math.exception.ArrayLengthIsTooSmallException;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
 
+import java.io.Serial;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,7 +36,9 @@ import java.util.List;
  * @since 0.10
  */
 public class PiecewiseCurveFitterApproximation implements GenericTransformer<double[], double[][]> {
+    @Serial
     private static final long serialVersionUID = -410430777798956046L;
+    @Getter
     private final int segments;
     private final AbstractCurveFitter curveFitter;
 
@@ -42,11 +47,11 @@ public class PiecewiseCurveFitterApproximation implements GenericTransformer<dou
      *
      * @param segments    the number of segments
      * @param curveFitter the curve fitting function
-     * @throws NumberIsTooSmallException if segments lower than 1
+     * @throws MathIllegalArgumentException if segments lower than 1
      */
     public PiecewiseCurveFitterApproximation(int segments, AbstractCurveFitter curveFitter) {
         if (segments < 1) {
-            throw new NumberIsTooSmallException(segments, 1, true);
+            throw new MathIllegalArgumentException(LocalizedCoreFormats.NUMBER_TOO_SMALL, segments, 1);
         }
 
         this.segments = segments;
@@ -116,9 +121,5 @@ public class PiecewiseCurveFitterApproximation implements GenericTransformer<dou
         }
 
         return reducedValues;
-    }
-
-    public int getSegments() {
-        return segments;
     }
 }

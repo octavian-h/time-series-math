@@ -15,7 +15,7 @@
  */
 package ro.hasna.ts.math.representation;
 
-import org.apache.commons.math3.exception.DimensionMismatchException;
+import org.hipparchus.exception.MathIllegalArgumentException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.distribution.NormalDistributionDivider;
@@ -32,7 +32,7 @@ public class IndexableSymbolicAggregateApproximationTest {
 
     @Test
     public void testConstructorException() {
-        Throwable exception = assertThrows(DimensionMismatchException.class, () -> new IndexableSymbolicAggregateApproximation(4, new int[5]));
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new IndexableSymbolicAggregateApproximation(4, new int[5]));
         assertThat(exception.getMessage()).contains("5 != 4");
     }
 

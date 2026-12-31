@@ -15,8 +15,7 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.apache.commons.math3.exception.DimensionMismatchException;
-import org.apache.commons.math3.ml.distance.DistanceMeasure;
+import org.hipparchus.distance.DistanceMeasure;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -25,6 +24,7 @@ import ro.hasna.ts.math.ml.distance.util.DistanceTester;
 import ro.hasna.ts.math.representation.SymbolicAggregateApproximation;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
 
+import java.io.Serial;
 import java.util.Random;
 
 
@@ -47,10 +47,11 @@ public class SaxEuclideanDistanceTest {
     @Test
     public void testTriangleInequality() throws Exception {
         new DistanceTester().withDistanceMeasure(new DistanceMeasure() {
+            @Serial
             private static final long serialVersionUID = -8270417993000076772L;
 
             @Override
-            public double compute(double[] a, double[] b) throws DimensionMismatchException {
+            public double compute(double[] a, double[] b) {
                 return distance.compute(sax.transform(a), sax.transform(b));
             }
         }).testTriangleInequality();

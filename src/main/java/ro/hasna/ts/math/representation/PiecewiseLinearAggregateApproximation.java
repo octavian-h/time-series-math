@@ -15,13 +15,16 @@
  */
 package ro.hasna.ts.math.representation;
 
-import org.apache.commons.math3.exception.NumberIsTooSmallException;
-import org.apache.commons.math3.stat.correlation.Covariance;
-import org.apache.commons.math3.stat.descriptive.moment.Mean;
-import org.apache.commons.math3.stat.descriptive.moment.Variance;
+import org.hipparchus.exception.LocalizedCoreFormats;
+import org.hipparchus.exception.MathIllegalArgumentException;
+import org.hipparchus.stat.correlation.Covariance;
+import org.hipparchus.stat.descriptive.moment.Mean;
+import org.hipparchus.stat.descriptive.moment.Variance;
 import ro.hasna.ts.math.exception.ArrayLengthIsNotDivisibleException;
 import ro.hasna.ts.math.exception.ArrayLengthIsTooSmallException;
 import ro.hasna.ts.math.type.MeanSlopePair;
+
+import java.io.Serial;
 
 /**
  * Implements the Piecewise Linear Aggregate Approximation (PLAA) algorithm.
@@ -34,6 +37,7 @@ import ro.hasna.ts.math.type.MeanSlopePair;
  * @since 0.6
  */
 public class PiecewiseLinearAggregateApproximation implements GenericTransformer<double[], MeanSlopePair[]> {
+    @Serial
     private static final long serialVersionUID = -4073250977010141095L;
     private final int segments;
 
@@ -41,11 +45,11 @@ public class PiecewiseLinearAggregateApproximation implements GenericTransformer
      * Creates a new instance of this class.
      *
      * @param segments the number of segments
-     * @throws NumberIsTooSmallException if segments lower than 1
+     * @throws MathIllegalArgumentException if segments lower than 1
      */
     public PiecewiseLinearAggregateApproximation(int segments) {
         if (segments < 1) {
-            throw new NumberIsTooSmallException(segments, 1, true);
+            throw new MathIllegalArgumentException(LocalizedCoreFormats.NUMBER_TOO_SMALL, segments, 1);
         }
 
         this.segments = segments;

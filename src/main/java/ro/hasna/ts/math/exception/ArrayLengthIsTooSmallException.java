@@ -15,14 +15,24 @@
  */
 package ro.hasna.ts.math.exception;
 
-import org.apache.commons.math3.exception.NumberIsTooSmallException;
-import org.apache.commons.math3.exception.util.Localizable;
+import lombok.Getter;
+import org.hipparchus.exception.Localizable;
+import org.hipparchus.exception.LocalizedCoreFormats;
+import org.hipparchus.exception.MathIllegalArgumentException;
+
+import java.io.Serial;
 
 /**
  * @since 0.3
  */
-public class ArrayLengthIsTooSmallException extends NumberIsTooSmallException {
+public class ArrayLengthIsTooSmallException extends MathIllegalArgumentException {
+    @Serial
     private static final long serialVersionUID = -2633584088507009304L;
+    @Getter
+    private final Number argument;
+    @Getter
+    private final Number min;
+    private final boolean boundIsAllowed;
 
     /**
      * Construct the exception.
@@ -32,7 +42,8 @@ public class ArrayLengthIsTooSmallException extends NumberIsTooSmallException {
      * @param boundIsAllowed Whether {@code min} is included in the allowed range.
      */
     public ArrayLengthIsTooSmallException(Number wrong, Number min, boolean boundIsAllowed) {
-        super(wrong, min, boundIsAllowed);
+        this(boundIsAllowed ? LocalizedCoreFormats.NUMBER_TOO_SMALL : LocalizedCoreFormats.NUMBER_TOO_SMALL_BOUND_EXCLUDED,
+                wrong, min, boundIsAllowed);
     }
 
     /**
@@ -44,6 +55,13 @@ public class ArrayLengthIsTooSmallException extends NumberIsTooSmallException {
      * @param boundIsAllowed Whether {@code min} is included in the allowed range.
      */
     public ArrayLengthIsTooSmallException(Localizable specific, Number wrong, Number min, boolean boundIsAllowed) {
-        super(specific, wrong, min, boundIsAllowed);
+        super(specific, wrong, min);
+        this.argument = wrong;
+        this.min = min;
+        this.boundIsAllowed = boundIsAllowed;
+    }
+
+    public boolean getBoundIsAllowed() {
+        return boundIsAllowed;
     }
 }

@@ -15,7 +15,7 @@
  */
 package ro.hasna.ts.math.distribution;
 
-import org.apache.commons.math3.exception.NumberIsTooSmallException;
+import org.hipparchus.exception.MathIllegalArgumentException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -41,7 +41,7 @@ public class NormalDistributionDividerTest {
 
     @Test
     public void testGetBreakpointsWithException() {
-        Throwable exception = assertThrows(NumberIsTooSmallException.class, () ->
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () ->
 
                 divider.getBreakpoints(1));
         assertThat(exception.getMessage()).contains("1 is smaller than the minimum (2)");

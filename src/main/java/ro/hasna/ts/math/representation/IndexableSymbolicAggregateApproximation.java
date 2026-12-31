@@ -15,12 +15,15 @@
  */
 package ro.hasna.ts.math.representation;
 
-import org.apache.commons.math3.exception.DimensionMismatchException;
+import org.hipparchus.exception.LocalizedCoreFormats;
+import org.hipparchus.exception.MathIllegalArgumentException;
 import ro.hasna.ts.math.distribution.DistributionDivider;
 import ro.hasna.ts.math.distribution.NormalDistributionDivider;
 import ro.hasna.ts.math.normalization.Normalizer;
 import ro.hasna.ts.math.normalization.ZNormalizer;
 import ro.hasna.ts.math.type.SaxPair;
+
+import java.io.Serial;
 
 /**
  * Implements the Indexable Symbolic Aggregate Approximation (iSAX) algorithm.
@@ -33,6 +36,7 @@ import ro.hasna.ts.math.type.SaxPair;
  * @since 0.7
  */
 public class IndexableSymbolicAggregateApproximation implements GenericTransformer<double[], SaxPair[]> {
+    @Serial
     private static final long serialVersionUID = -1652621695908903282L;
     private final PiecewiseAggregateApproximation paa;
     private final Normalizer normalizer;
@@ -60,12 +64,12 @@ public class IndexableSymbolicAggregateApproximation implements GenericTransform
      * @param alphabetSizes       the size of the alphabet used to discretise the values for every segment
      * @param distributionDivider the divider that gets the list of breakpoints (values that divide a
      *                            distribution in equal areas of probability)
-     * @throws DimensionMismatchException if the number of segments is different than the length of alphabetSizes
+     * @throws MathIllegalArgumentException if the number of segments is different than the length of alphabetSizes
      */
     public IndexableSymbolicAggregateApproximation(PiecewiseAggregateApproximation paa, Normalizer normalizer,
                                                    int[] alphabetSizes, DistributionDivider distributionDivider) {
         if (paa.getSegments() != alphabetSizes.length) {
-            throw new DimensionMismatchException(alphabetSizes.length, paa.getSegments());
+            throw new MathIllegalArgumentException(LocalizedCoreFormats.DIMENSIONS_MISMATCH, alphabetSizes.length, paa.getSegments());
         }
 
         this.paa = paa;

@@ -15,8 +15,10 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.apache.commons.math3.ml.distance.EuclideanDistance;
-import org.apache.commons.math3.util.FastMath;
+import org.hipparchus.distance.EuclideanDistance;
+import org.hipparchus.util.FastMath;
+
+import java.io.Serial;
 
 /**
  * Adapter class for {@link EuclideanDistance} that implements {@link GenericDistanceMeasure}.
@@ -24,6 +26,7 @@ import org.apache.commons.math3.util.FastMath;
  * @since 0.9
  */
 public class EuclideanDistanceAdapter extends EuclideanDistance implements GenericDistanceMeasure<double[]> {
+    @Serial
     private static final long serialVersionUID = 2803606298141242772L;
 
     @Override

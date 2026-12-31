@@ -15,7 +15,7 @@
  */
 package ro.hasna.ts.math.distribution;
 
-import org.apache.commons.math3.exception.NumberIsTooSmallException;
+import org.hipparchus.exception.MathIllegalArgumentException;
 
 import java.io.Serializable;
 
@@ -30,8 +30,8 @@ public interface DistributionDivider extends Serializable {
      * NOTE: the breakpoints are in ascending order.
      *
      * @param areas the number of areas
-     * @return the list of breakpoints
-     * @throws NumberIsTooSmallException if areas is smaller than 2
+     * @return the array of breakpoints
+     * @throws MathIllegalArgumentException if areas is smaller than 2
      */
     double[] getBreakpoints(int areas);
 }

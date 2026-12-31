@@ -15,8 +15,10 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.apache.commons.math3.ml.distance.ManhattanDistance;
-import org.apache.commons.math3.util.FastMath;
+import org.hipparchus.distance.ManhattanDistance;
+import org.hipparchus.util.FastMath;
+
+import java.io.Serial;
 
 /**
  * Adapter class for {@link ManhattanDistance} that implements {@link GenericDistanceMeasure}.
@@ -24,6 +26,7 @@ import org.apache.commons.math3.util.FastMath;
  * @since 0.7
  */
 public class ManhattanDistanceAdapter extends ManhattanDistance implements GenericDistanceMeasure<double[]> {
+    @Serial
     private static final long serialVersionUID = -8048423591199782828L;
 
     @Override

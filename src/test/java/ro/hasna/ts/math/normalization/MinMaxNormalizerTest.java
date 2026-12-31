@@ -15,7 +15,7 @@
  */
 package ro.hasna.ts.math.normalization;
 
-import org.apache.commons.math3.exception.NumberIsTooLargeException;
+import org.hipparchus.exception.MathIllegalArgumentException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
@@ -28,7 +28,7 @@ public class MinMaxNormalizerTest {
 
     @Test
     public void testConstructor() {
-        Throwable exception = assertThrows(NumberIsTooLargeException.class, () -> new MinMaxNormalizer(4, 3));
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new MinMaxNormalizer(4, 3));
         assertThat(exception.getMessage()).contains("4 is larger than the maximum (3)");
     }
 

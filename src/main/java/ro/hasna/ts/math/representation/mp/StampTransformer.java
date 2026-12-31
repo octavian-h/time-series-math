@@ -15,10 +15,11 @@
  */
 package ro.hasna.ts.math.representation.mp;
 
-import org.apache.commons.math3.complex.Complex;
+import org.hipparchus.complex.Complex;
 import ro.hasna.ts.math.stat.BothWaySummaryStatistics;
 import ro.hasna.ts.math.type.MatrixProfile;
 
+import java.io.Serial;
 import java.util.function.Predicate;
 
 /**
@@ -32,6 +33,7 @@ import java.util.function.Predicate;
  * @since 0.17
  */
 public class StampTransformer extends SelfJoinAbstractMatrixProfileTransformer {
+    @Serial
     private static final long serialVersionUID = 5919724985496947961L;
 
     public StampTransformer(int window) {

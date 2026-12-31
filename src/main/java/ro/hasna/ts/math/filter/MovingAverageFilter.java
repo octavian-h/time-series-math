@@ -15,7 +15,11 @@
  */
 package ro.hasna.ts.math.filter;
 
-import org.apache.commons.math3.exception.DimensionMismatchException;
+import org.hipparchus.exception.LocalizedCoreFormats;
+import org.hipparchus.exception.MathIllegalArgumentException;
+
+import java.io.Serial;
+
 
 /**
  * Implements the moving average/mean filter.
@@ -23,6 +27,7 @@ import org.apache.commons.math3.exception.DimensionMismatchException;
  * @since 0.3
  */
 public class MovingAverageFilter implements Filter {
+    @Serial
     private static final long serialVersionUID = -7876483245195295513L;
     private final int observations;
     private final boolean symmetric;
@@ -43,7 +48,7 @@ public class MovingAverageFilter implements Filter {
      * @param observations the number of observations
      * @param symmetric    smooth from both sides
      * @param weights      the weights to be used for smoothing; it can be null
-     * @throws DimensionMismatchException if the length of the weights is not equal to the number of observations
+     * @throws MathIllegalArgumentException if the length of the weights is not equal to the number of observations
      *                                    or the size of the window (2 * observations + 1) if the smoothing is symmetric
      */
     public MovingAverageFilter(int observations, boolean symmetric, double[] weights) {
@@ -51,10 +56,10 @@ public class MovingAverageFilter implements Filter {
         this.symmetric = symmetric;
         if (weights != null) {
             if (!symmetric && weights.length != observations) {
-                throw new DimensionMismatchException(weights.length, observations);
+                throw new MathIllegalArgumentException(LocalizedCoreFormats.DIMENSIONS_MISMATCH, weights.length, observations);
             }
             if (symmetric && weights.length != 2 * observations + 1) {
-                throw new DimensionMismatchException(weights.length, 2 * observations + 1);
+                throw new MathIllegalArgumentException(LocalizedCoreFormats.DIMENSIONS_MISMATCH, weights.length, 2 * observations + 1);
             }
         }
 

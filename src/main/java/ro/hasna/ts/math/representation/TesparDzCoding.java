@@ -15,8 +15,10 @@
  */
 package ro.hasna.ts.math.representation;
 
-import org.apache.commons.math3.util.FastMath;
+import org.hipparchus.util.FastMath;
 import ro.hasna.ts.math.type.TesparSymbol;
+
+import java.io.Serial;
 
 /**
  * Implements the Time Encoding Signal Processing and Recognition (TESPAR) coding method.
@@ -29,6 +31,7 @@ import ro.hasna.ts.math.type.TesparSymbol;
  * @since 0.7
  */
 public class TesparDzCoding implements GenericTransformer<double[], int[]> {
+    @Serial
     private static final long serialVersionUID = 7734158131264856074L;
 
     @Override

@@ -15,6 +15,8 @@
  */
 package ro.hasna.ts.math.representation;
 
+import java.io.Serial;
+
 /**
  * Implements the Haar Wavelet Transformation.
  * <p>
@@ -25,6 +27,7 @@ package ro.hasna.ts.math.representation;
  * @since 0.8
  */
 public class DiscreteHaarWaveletTransform implements GenericTransformer<double[], double[]> {
+    @Serial
     private static final long serialVersionUID = -7596019215266231225L;
 
     @Override

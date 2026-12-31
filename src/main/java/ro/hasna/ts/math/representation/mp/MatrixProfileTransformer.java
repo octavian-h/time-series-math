@@ -15,11 +15,13 @@
  */
 package ro.hasna.ts.math.representation.mp;
 
-import org.apache.commons.math3.util.FastMath;
+import org.hipparchus.util.FastMath;
 import ro.hasna.ts.math.exception.ArrayLengthIsTooSmallException;
 import ro.hasna.ts.math.stat.BothWaySummaryStatistics;
 import ro.hasna.ts.math.type.FullMatrixProfile;
 import ro.hasna.ts.math.type.MatrixProfile;
+
+import java.io.Serial;
 
 /**
  * Implements the STOMP algorithm to compute the matrix profile.
@@ -32,6 +34,7 @@ import ro.hasna.ts.math.type.MatrixProfile;
  * @since 0.17
  */
 public class MatrixProfileTransformer extends AbstractMatrixProfileTransformer {
+    @Serial
     private static final long serialVersionUID = 1675705026272406220L;
 
     public MatrixProfileTransformer(int window) {

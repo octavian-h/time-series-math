@@ -15,14 +15,16 @@
  */
 package ro.hasna.ts.math.representation.mp;
 
-import org.apache.commons.math3.complex.Complex;
-import org.apache.commons.math3.exception.NumberIsTooSmallException;
-import org.apache.commons.math3.transform.DftNormalization;
-import org.apache.commons.math3.transform.FastFourierTransformer;
-import org.apache.commons.math3.transform.TransformType;
-import org.apache.commons.math3.util.FastMath;
+import org.hipparchus.complex.Complex;
+import org.hipparchus.exception.LocalizedCoreFormats;
+import org.hipparchus.exception.MathIllegalArgumentException;
+import org.hipparchus.transform.DftNormalization;
+import org.hipparchus.transform.FastFourierTransformer;
+import org.hipparchus.transform.TransformType;
+import org.hipparchus.util.FastMath;
 import ro.hasna.ts.math.stat.BothWaySummaryStatistics;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
@@ -33,6 +35,7 @@ import java.util.concurrent.ThreadLocalRandom;
  * @since 0.17
  */
 public abstract class AbstractMatrixProfileTransformer implements Serializable {
+    @Serial
     private static final long serialVersionUID = -4758909899130005950L;
 
     protected final int window;
@@ -54,7 +57,7 @@ public abstract class AbstractMatrixProfileTransformer implements Serializable {
      * Creates a new instance of this class with normalization enabled and an exclusion zone of 25%.
      *
      * @param window the length of the window
-     * @throws NumberIsTooSmallException if window is lower than 4
+     * @throws MathIllegalArgumentException if window is lower than 4
      */
     public AbstractMatrixProfileTransformer(int window) {
         this(window, 0.25, true);
@@ -64,12 +67,12 @@ public abstract class AbstractMatrixProfileTransformer implements Serializable {
      * @param window                  the length of the window
      * @param exclusionZonePercentage percentage of window that should be excluded at distance profile computing
      * @param useNormalization        flag to use Z-Normalization
-     * @throws NumberIsTooSmallException if window is lower than 1
+     * @throws MathIllegalArgumentException if window is lower than 1
      */
     public AbstractMatrixProfileTransformer(int window, double exclusionZonePercentage, boolean useNormalization) {
         this.useNormalization = useNormalization;
         if (window < 1) {
-            throw new NumberIsTooSmallException(window, 1, true);
+            throw new MathIllegalArgumentException(LocalizedCoreFormats.NUMBER_TOO_SMALL, window, 1);
         }
 
         this.window = window;

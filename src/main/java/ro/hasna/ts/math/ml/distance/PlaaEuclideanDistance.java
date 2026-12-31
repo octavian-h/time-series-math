@@ -15,8 +15,10 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.apache.commons.math3.util.FastMath;
+import org.hipparchus.util.FastMath;
 import ro.hasna.ts.math.type.MeanSlopePair;
+
+import java.io.Serial;
 
 /**
  * Calculates the L<sub>2</sub> (Euclidean) distance between two vectors using the PLAA representation.
@@ -24,6 +26,7 @@ import ro.hasna.ts.math.type.MeanSlopePair;
  * @since 0.7
  */
 public class PlaaEuclideanDistance implements GenericDistanceMeasure<MeanSlopePair[]> {
+    @Serial
     private static final long serialVersionUID = -2987558975696360228L;
 
     @Override

@@ -15,8 +15,10 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.apache.commons.math3.util.FastMath;
+import org.hipparchus.util.FastMath;
 import ro.hasna.ts.math.representation.SymbolicAggregateApproximation;
+
+import java.io.Serial;
 
 /**
  * Calculates the L<sub>2</sub> (Euclidean) distance between two vectors using the SAX representation.
@@ -24,6 +26,7 @@ import ro.hasna.ts.math.representation.SymbolicAggregateApproximation;
  * @since 0.7
  */
 public class SaxEuclideanDistance implements GenericDistanceMeasure<int[]> {
+    @Serial
     private static final long serialVersionUID = -2580188567848020545L;
     private final SymbolicAggregateApproximation sax;
 

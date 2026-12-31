@@ -15,8 +15,10 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.apache.commons.math3.ml.distance.ChebyshevDistance;
-import org.apache.commons.math3.util.FastMath;
+import org.hipparchus.distance.ChebyshevDistance;
+import org.hipparchus.util.FastMath;
+
+import java.io.Serial;
 
 /**
  * Adapter class for {@link ChebyshevDistance} that implements {@link GenericDistanceMeasure}.
@@ -24,6 +26,7 @@ import org.apache.commons.math3.util.FastMath;
  * @since 0.8
  */
 public class ChebyshevDistanceAdapter extends ChebyshevDistance implements GenericDistanceMeasure<double[]> {
+    @Serial
     private static final long serialVersionUID = 3282698054494240303L;
 
     @Override

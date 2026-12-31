@@ -15,6 +15,8 @@
  */
 package ro.hasna.ts.math.distribution;
 
+import java.io.Serial;
+
 /**
  * Implements the adaptive areas of probability for a given base distribution divider.
  * <p>
@@ -26,6 +28,7 @@ package ro.hasna.ts.math.distribution;
  * @since 0.6
  */
 public class AdaptiveDistributionDivider implements DistributionDivider {
+    @Serial
     private static final long serialVersionUID = -4952292138370739914L;
     private final double[][] trainingSet;
     private final DistributionDivider baseDivider;
@@ -94,24 +97,7 @@ public class AdaptiveDistributionDivider implements DistributionDivider {
                 breakpoints[i] = (r[i] + r[i + 1]) / 2;
             }
 
-            double delta = 0.0;
-            for (double[] row : trainingSet) {
-                for (double v : row) {
-                    boolean found = false;
-                    for (int k = 0; k < breakpoints.length && !found; k++) {
-                        double breakpoint = breakpoints[k];
-                        if (breakpoint > v) {
-                            double aux = v - r[k];
-                            delta += aux * aux;
-                            found = true;
-                        }
-                    }
-                    if (!found) {
-                        double aux = v - r[breakpoints.length];
-                        delta += aux * aux;
-                    }
-                }
-            }
+            double delta = getDelta(breakpoints, r);
 
             if ((oldDelta - delta) / oldDelta >= threshold) {
                 oldDelta = delta;
@@ -121,5 +107,27 @@ public class AdaptiveDistributionDivider implements DistributionDivider {
         }
 
         return breakpoints;
+    }
+
+    private double getDelta(double[] breakpoints, double[] r) {
+        double delta = 0.0;
+        for (double[] row : trainingSet) {
+            for (double v : row) {
+                boolean found = false;
+                for (int k = 0; k < breakpoints.length && !found; k++) {
+                    double breakpoint = breakpoints[k];
+                    if (breakpoint > v) {
+                        double aux = v - r[k];
+                        delta += aux * aux;
+                        found = true;
+                    }
+                }
+                if (!found) {
+                    double aux = v - r[breakpoints.length];
+                    delta += aux * aux;
+                }
+            }
+        }
+        return delta;
     }
 }

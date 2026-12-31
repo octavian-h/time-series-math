@@ -15,8 +15,11 @@
  */
 package ro.hasna.ts.math.distribution;
 
-import org.apache.commons.math3.exception.NumberIsTooLargeException;
-import org.apache.commons.math3.exception.NumberIsTooSmallException;
+import org.hipparchus.exception.LocalizedCoreFormats;
+import org.hipparchus.exception.MathIllegalArgumentException;
+
+import java.io.Serial;
+
 
 /**
  * Implements the equal areas of probability for Uniform Distribution.
@@ -24,6 +27,7 @@ import org.apache.commons.math3.exception.NumberIsTooSmallException;
  * @since 0.6
  */
 public class UniformDistributionDivider implements DistributionDivider {
+    @Serial
     private static final long serialVersionUID = 3307519249593191140L;
     private final double lower;
     private final double upper;
@@ -33,11 +37,11 @@ public class UniformDistributionDivider implements DistributionDivider {
      *
      * @param lower the minimum value from the distribution
      * @param upper the maximum value from the distribution
-     * @throws NumberIsTooLargeException if lower is bigger than upper
+     * @throws MathIllegalArgumentException if lower is bigger than upper
      */
     public UniformDistributionDivider(double lower, double upper) {
         if (lower > upper) {
-            throw new NumberIsTooLargeException(lower, upper, true);
+            throw new MathIllegalArgumentException(LocalizedCoreFormats.NUMBER_TOO_LARGE, lower, upper);
         }
 
         this.lower = lower;
@@ -47,7 +51,7 @@ public class UniformDistributionDivider implements DistributionDivider {
     @Override
     public double[] getBreakpoints(int areas) {
         if (areas < 2) {
-            throw new NumberIsTooSmallException(areas, 2, true);
+            throw new MathIllegalArgumentException(LocalizedCoreFormats.NUMBER_TOO_SMALL, areas, 2);
         }
 
         int len = areas - 1;

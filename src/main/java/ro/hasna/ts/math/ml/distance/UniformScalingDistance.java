@@ -15,9 +15,12 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.apache.commons.math3.exception.NumberIsTooSmallException;
-import org.apache.commons.math3.util.Precision;
+import org.hipparchus.exception.LocalizedCoreFormats;
+import org.hipparchus.exception.MathIllegalArgumentException;
+import org.hipparchus.util.Precision;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
+
+import java.io.Serial;
 
 /**
  * Calculates the distance between two vectors using Uniform Scaling.
@@ -30,6 +33,7 @@ import ro.hasna.ts.math.util.TimeSeriesPrecision;
  * @since 0.10
  */
 public class UniformScalingDistance implements GenericDistanceMeasure<double[]> {
+    @Serial
     private static final long serialVersionUID = -596315329786672046L;
     private final double minScalingFactor;
     private final double maxScalingFactor;
@@ -42,17 +46,17 @@ public class UniformScalingDistance implements GenericDistanceMeasure<double[]> 
 
     public UniformScalingDistance(double minScalingFactor, double maxScalingFactor, int steps, GenericDistanceMeasure<double[]> distance) {
         if (minScalingFactor <= 0) {
-            throw new NumberIsTooSmallException(minScalingFactor, 0, false);
+            throw new MathIllegalArgumentException(LocalizedCoreFormats.NUMBER_TOO_SMALL_BOUND_EXCLUDED, minScalingFactor, 0);
         }
         this.minScalingFactor = minScalingFactor;
 
         if (maxScalingFactor < minScalingFactor) {
-            throw new NumberIsTooSmallException(maxScalingFactor, minScalingFactor, true);
+            throw new MathIllegalArgumentException(LocalizedCoreFormats.NUMBER_TOO_SMALL, maxScalingFactor, minScalingFactor);
         }
         this.maxScalingFactor = maxScalingFactor;
 
         if (steps < 1) {
-            throw new NumberIsTooSmallException(steps, 1, true);
+            throw new MathIllegalArgumentException(LocalizedCoreFormats.NUMBER_TOO_SMALL, steps, 1);
         }
         this.steps = steps;
 

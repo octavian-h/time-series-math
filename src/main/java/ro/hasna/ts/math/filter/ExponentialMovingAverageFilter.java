@@ -15,8 +15,10 @@
  */
 package ro.hasna.ts.math.filter;
 
-import org.apache.commons.math3.exception.OutOfRangeException;
+import org.hipparchus.exception.MathIllegalArgumentException;
 import ro.hasna.ts.math.exception.util.LocalizableMessages;
+
+import java.io.Serial;
 
 /**
  * Implements the exponential moving average filter (exponential smoothing).
@@ -24,12 +26,13 @@ import ro.hasna.ts.math.exception.util.LocalizableMessages;
  * @since 0.3
  */
 public class ExponentialMovingAverageFilter implements Filter {
+    @Serial
     private static final long serialVersionUID = -5033372522209156302L;
     private final double smoothingFactor;
 
     public ExponentialMovingAverageFilter(double smoothingFactor) {
         if (smoothingFactor <= 0 || smoothingFactor >= 1) {
-            throw new OutOfRangeException(LocalizableMessages.OUT_OF_RANGE_BOTH_EXCLUSIVE, smoothingFactor, 0, 1);
+            throw new MathIllegalArgumentException(LocalizableMessages.OUT_OF_RANGE_BOTH_EXCLUSIVE, smoothingFactor, 0, 1);
         }
 
         this.smoothingFactor = smoothingFactor;

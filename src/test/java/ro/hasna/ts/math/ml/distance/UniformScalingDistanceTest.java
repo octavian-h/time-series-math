@@ -15,7 +15,7 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.apache.commons.math3.exception.NumberIsTooSmallException;
+import org.hipparchus.exception.MathIllegalArgumentException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -43,36 +43,36 @@ public class UniformScalingDistanceTest {
 
     @Test
     public void testMinScalingBelowZero() {
-        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> new UniformScalingDistance(0, 1.5, 4));
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new UniformScalingDistance(0, 1.5, 4));
         assertThat(exception.getMessage()).contains("0 is smaller than, or equal to, the minimum (0)");
     }
 
     @Test
     public void testMaxScalingBelowMinScaling() {
-        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> new UniformScalingDistance(1.5, 0, 4));
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new UniformScalingDistance(1.5, 0, 4));
         assertThat(exception.getMessage()).contains("0 is smaller than the minimum (1.5)");
     }
 
     @Test
     public void testStepsBelowOne() {
-        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> new UniformScalingDistance(0.1, 1.5, 0));
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new UniformScalingDistance(0.1, 1.5, 0));
         assertThat(exception.getMessage()).contains("0 is smaller than the minimum (1)");
     }
 
     @Test
-    public void testTriangleInequality() throws Exception {
+    public void testTriangleInequality() {
         new DistanceTester().withGenericDistanceMeasure(distance)
                 .testTriangleInequality();
     }
 
     @Test
-    public void testEquality() throws Exception {
+    public void testEquality() {
         new DistanceTester().withGenericDistanceMeasure(distance)
                 .testEquality();
     }
 
     @Test
-    public void testOverflow() throws Exception {
+    public void testOverflow() {
         new DistanceTester().withGenericDistanceMeasure(distance)
                 .withVectorLength(128)
                 .withOffset(100)

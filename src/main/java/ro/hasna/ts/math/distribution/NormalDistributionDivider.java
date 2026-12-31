@@ -15,8 +15,11 @@
  */
 package ro.hasna.ts.math.distribution;
 
-import org.apache.commons.math3.distribution.NormalDistribution;
-import org.apache.commons.math3.exception.NumberIsTooSmallException;
+import org.hipparchus.distribution.continuous.NormalDistribution;
+import org.hipparchus.exception.LocalizedCoreFormats;
+import org.hipparchus.exception.MathIllegalArgumentException;
+
+import java.io.Serial;
 
 /**
  * Implements the equal areas of probability for Unit Normal Distribution.
@@ -24,12 +27,13 @@ import org.apache.commons.math3.exception.NumberIsTooSmallException;
  * @since 0.6
  */
 public class NormalDistributionDivider implements DistributionDivider {
+    @Serial
     private static final long serialVersionUID = -909800668897655203L;
 
     @Override
     public double[] getBreakpoints(int areas) {
         if (areas < 2) {
-            throw new NumberIsTooSmallException(areas, 2, true);
+            throw new MathIllegalArgumentException(LocalizedCoreFormats.NUMBER_TOO_SMALL, areas, 2);
         }
 
         NormalDistribution normalDistribution = new NormalDistribution();

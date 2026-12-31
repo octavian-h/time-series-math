@@ -15,9 +15,9 @@
  */
 package ro.hasna.ts.math.representation;
 
-import org.apache.commons.math3.exception.NumberIsTooSmallException;
-import org.apache.commons.math3.fitting.AbstractCurveFitter;
-import org.apache.commons.math3.fitting.PolynomialCurveFitter;
+import org.hipparchus.exception.MathIllegalArgumentException;
+import org.hipparchus.fitting.AbstractCurveFitter;
+import org.hipparchus.fitting.PolynomialCurveFitter;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -52,7 +52,7 @@ public class PiecewiseCurveFitterApproximationTest {
 
     @Test
     public void testConstructor() {
-        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> new PiecewiseCurveFitterApproximation(0, curveFitter));
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new PiecewiseCurveFitterApproximation(0, curveFitter));
         assertThat(exception.getMessage()).contains("0 is smaller than the minimum (1)");
     }
 

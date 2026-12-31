@@ -15,13 +15,15 @@
  */
 package ro.hasna.ts.math.representation;
 
-import org.apache.commons.math3.exception.NumberIsTooSmallException;
-import org.apache.commons.math3.util.FastMath;
-import org.apache.commons.math3.util.Precision;
+import org.hipparchus.exception.LocalizedCoreFormats;
+import org.hipparchus.exception.MathIllegalArgumentException;
+import org.hipparchus.util.FastMath;
+import org.hipparchus.util.Precision;
 import ro.hasna.ts.math.exception.ArrayLengthIsTooSmallException;
 import ro.hasna.ts.math.type.MeanLastPair;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
 
+import java.io.Serial;
 import java.util.Comparator;
 import java.util.Set;
 import java.util.TreeSet;
@@ -37,6 +39,7 @@ import java.util.TreeSet;
  * @since 0.8
  */
 public class AdaptivePiecewiseConstantApproximation implements GenericTransformer<double[], MeanLastPair[]> {
+    @Serial
     private static final long serialVersionUID = 5071554004881637993L;
     private final int segments;
     private final boolean approximateError;
@@ -45,7 +48,7 @@ public class AdaptivePiecewiseConstantApproximation implements GenericTransforme
      * Creates a new instance of this class with approximation enabled.
      *
      * @param segments the number of segments
-     * @throws NumberIsTooSmallException if segments lower than 1
+     * @throws MathIllegalArgumentException if segments lower than 1
      */
     public AdaptivePiecewiseConstantApproximation(int segments) {
         this(segments, true);
@@ -56,11 +59,11 @@ public class AdaptivePiecewiseConstantApproximation implements GenericTransforme
      *
      * @param segments         the number of segments
      * @param approximateError compute the error of unified segments using approximation
-     * @throws NumberIsTooSmallException if segments lower than 1
+     * @throws MathIllegalArgumentException if segments lower than 1
      */
     public AdaptivePiecewiseConstantApproximation(int segments, boolean approximateError) {
         if (segments < 1) {
-            throw new NumberIsTooSmallException(segments, 1, true);
+            throw new MathIllegalArgumentException(LocalizedCoreFormats.NUMBER_TOO_SMALL, segments, 1);
         }
 
         this.segments = segments;
@@ -86,6 +89,7 @@ public class AdaptivePiecewiseConstantApproximation implements GenericTransforme
             // unify consecutive segments with minimum error
             while (numberOfSegments > segments) {
                 Segment minSegment = set.pollFirst();
+                assert minSegment != null;
                 minSegment.mean = getUnifiedMean(minSegment, minSegment.next);
                 minSegment.error = getUnifiedError(minSegment, minSegment.next, values, minSegment.mean);
                 minSegment.end = minSegment.next.end;

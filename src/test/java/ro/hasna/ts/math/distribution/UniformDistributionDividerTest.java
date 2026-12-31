@@ -15,8 +15,7 @@
  */
 package ro.hasna.ts.math.distribution;
 
-import org.apache.commons.math3.exception.NumberIsTooLargeException;
-import org.apache.commons.math3.exception.NumberIsTooSmallException;
+import org.hipparchus.exception.MathIllegalArgumentException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -42,13 +41,13 @@ public class UniformDistributionDividerTest {
 
     @Test
     public void testConstructor() {
-        Throwable exception = assertThrows(NumberIsTooLargeException.class, () -> new UniformDistributionDivider(4, 3));
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new UniformDistributionDivider(4, 3));
         assertThat(exception.getMessage()).contains("4 is larger than the maximum (3)");
     }
 
     @Test
     public void testGetBreakpointsWithException() {
-        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> divider.getBreakpoints(1));
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> divider.getBreakpoints(1));
         assertThat(exception.getMessage()).contains("1 is smaller than the minimum (2)");
     }
 

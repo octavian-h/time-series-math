@@ -15,7 +15,7 @@
  */
 package ro.hasna.ts.math.filter;
 
-import org.apache.commons.math3.exception.OutOfRangeException;
+import org.hipparchus.exception.MathIllegalArgumentException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -26,19 +26,19 @@ public class ExponentialMovingAverageFilterTest {
 
     @Test
     public void testConstructor1() {
-        Throwable exception = assertThrows(OutOfRangeException.class, () -> new ExponentialMovingAverageFilter(2));
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new ExponentialMovingAverageFilter(2));
         assertThat(exception.getMessage()).contains("2 out of (0, 1) range");
     }
 
     @Test
     public void testConstructor2() {
-        Throwable exception = assertThrows(OutOfRangeException.class, () -> new ExponentialMovingAverageFilter(0));
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new ExponentialMovingAverageFilter(0));
         assertThat(exception.getMessage()).contains("0 out of (0, 1) range");
     }
 
     @Test
     public void testConstructor3() {
-        Throwable exception = assertThrows(OutOfRangeException.class, () -> new ExponentialMovingAverageFilter(1));
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new ExponentialMovingAverageFilter(1));
         assertThat(exception.getMessage()).contains("1 out of (0, 1) range");
     }
 

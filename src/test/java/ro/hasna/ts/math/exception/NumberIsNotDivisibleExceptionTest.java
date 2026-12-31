@@ -17,19 +17,20 @@ package ro.hasna.ts.math.exception;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import ro.hasna.ts.math.representation.PiecewiseAggregateApproximation;
+import ro.hasna.ts.math.representation.PiecewiseLinearAggregateApproximation;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class NumberIsNotDivisibleExceptionTest {
 
     @Test
     public void testGetFactor() {
-        try {
-            PiecewiseAggregateApproximation paa = new PiecewiseAggregateApproximation(4);
-            double[] v = {1, 2, 3, 4, 5};
-            paa.transform(v);
-        } catch (NumberIsNotDivisibleException e) {
-            Assertions.assertEquals(4, e.getFactor().intValue());
-            Assertions.assertEquals("5 is not divisible with 4", e.getMessage());
-        }
+        PiecewiseLinearAggregateApproximation paa = new PiecewiseLinearAggregateApproximation(4);
+        double[] v = {1, 2, 3, 4, 5};
+
+        NumberIsNotDivisibleException e = assertThrows(NumberIsNotDivisibleException.class, () -> paa.transform(v));
+        Assertions.assertEquals(5, e.getArgument().intValue());
+        Assertions.assertEquals(4, e.getFactor().intValue());
+        Assertions.assertEquals("5 is not divisible with 4", e.getMessage());
     }
 }

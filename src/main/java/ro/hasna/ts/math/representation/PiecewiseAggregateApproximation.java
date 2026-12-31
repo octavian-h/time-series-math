@@ -15,8 +15,12 @@
  */
 package ro.hasna.ts.math.representation;
 
-import org.apache.commons.math3.exception.NumberIsTooSmallException;
+import lombok.Getter;
+import org.hipparchus.exception.LocalizedCoreFormats;
+import org.hipparchus.exception.MathIllegalArgumentException;
 import ro.hasna.ts.math.exception.ArrayLengthIsTooSmallException;
+
+import java.io.Serial;
 
 /**
  * Implements the Piecewise Aggregate Approximation (PAA) algorithm.
@@ -29,18 +33,20 @@ import ro.hasna.ts.math.exception.ArrayLengthIsTooSmallException;
  * @since 0.5
  */
 public class PiecewiseAggregateApproximation implements GenericTransformer<double[], double[]> {
+    @Serial
     private static final long serialVersionUID = -8199587096227874425L;
+    @Getter
     private final int segments;
 
     /**
      * Creates a new instance of this class.
      *
      * @param segments the number of segments
-     * @throws NumberIsTooSmallException if segments lower than 1
+     * @throws MathIllegalArgumentException if segments lower than 1
      */
     public PiecewiseAggregateApproximation(int segments) {
         if (segments < 1) {
-            throw new NumberIsTooSmallException(segments, 1, true);
+            throw new MathIllegalArgumentException(LocalizedCoreFormats.NUMBER_TOO_SMALL, segments, 1);
         }
 
         this.segments = segments;
@@ -93,9 +99,5 @@ public class PiecewiseAggregateApproximation implements GenericTransformer<doubl
         }
 
         return reducedValues;
-    }
-
-    public int getSegments() {
-        return segments;
     }
 }

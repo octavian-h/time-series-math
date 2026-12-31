@@ -15,8 +15,10 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.apache.commons.math3.util.FastMath;
+import org.hipparchus.util.FastMath;
 import ro.hasna.ts.math.type.MeanLastPair;
+
+import java.io.Serial;
 
 /**
  * Calculates the L<sub>2</sub> (Euclidean) distance between two vectors using the APCA representation.
@@ -25,6 +27,7 @@ import ro.hasna.ts.math.type.MeanLastPair;
  * @since 0.8
  */
 public class ApcaEuclideanDistance implements GenericDistanceMeasure<MeanLastPair[]> {
+    @Serial
     private static final long serialVersionUID = -5281044546933045617L;
 
     @Override

@@ -15,9 +15,11 @@
  */
 package ro.hasna.ts.math.representation;
 
-import org.apache.commons.math3.transform.DctNormalization;
-import org.apache.commons.math3.transform.FastCosineTransformer;
-import org.apache.commons.math3.transform.TransformType;
+import org.hipparchus.transform.DctNormalization;
+import org.hipparchus.transform.FastCosineTransformer;
+import org.hipparchus.transform.TransformType;
+
+import java.io.Serial;
 
 /**
  * Implements the Discrete Cosine Transformation using {@link FastCosineTransformer}.
@@ -25,6 +27,7 @@ import org.apache.commons.math3.transform.TransformType;
  * @since 0.6
  */
 public class DiscreteCosineTransform implements GenericTransformer<double[], double[]> {
+    @Serial
     private static final long serialVersionUID = -100136722639862251L;
     private final FastCosineTransformer cosineTransformer;
 

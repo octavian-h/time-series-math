@@ -15,13 +15,15 @@
  */
 package ro.hasna.ts.math.representation.mp;
 
-import org.apache.commons.math3.exception.NumberIsTooSmallException;
-import org.apache.commons.math3.util.FastMath;
+import org.hipparchus.exception.LocalizedCoreFormats;
+import org.hipparchus.exception.MathIllegalArgumentException;
+import org.hipparchus.util.FastMath;
 import ro.hasna.ts.math.exception.ArrayLengthIsTooSmallException;
 import ro.hasna.ts.math.exception.CancellationException;
 import ro.hasna.ts.math.representation.GenericTransformer;
 import ro.hasna.ts.math.type.MatrixProfile;
 
+import java.io.Serial;
 import java.util.function.Predicate;
 
 /**
@@ -30,13 +32,14 @@ import java.util.function.Predicate;
  * @since 0.17
  */
 public abstract class SelfJoinAbstractMatrixProfileTransformer extends AbstractMatrixProfileTransformer implements GenericTransformer<double[], MatrixProfile> {
+    @Serial
     private static final long serialVersionUID = 4273395812927663256L;
 
     /**
      * Creates a new instance of this class with normalization enabled and an exclusion zone of 25%.
      *
      * @param window the length of the window
-     * @throws NumberIsTooSmallException if window is lower than 4
+     * @throws MathIllegalArgumentException if window is lower than 4
      */
     public SelfJoinAbstractMatrixProfileTransformer(int window) {
         this(window, 0.25, true);
@@ -46,7 +49,7 @@ public abstract class SelfJoinAbstractMatrixProfileTransformer extends AbstractM
      * @param window                  the length of the window
      * @param exclusionZonePercentage percentage of window that should be excluded at distance profile computing
      * @param useNormalization        flag to use Z-Normalization
-     * @throws NumberIsTooSmallException if window or window * exclusionZonePercentage is lower than 1
+     * @throws MathIllegalArgumentException if window or window * exclusionZonePercentage is lower than 1
      */
     public SelfJoinAbstractMatrixProfileTransformer(int window, double exclusionZonePercentage, boolean useNormalization) {
         super(window, exclusionZonePercentage, useNormalization);
@@ -54,7 +57,7 @@ public abstract class SelfJoinAbstractMatrixProfileTransformer extends AbstractM
         int skip = (int) (window * exclusionZonePercentage);
         if (skip < 1) {
             int minWindow = (int) Math.ceil(1 / exclusionZonePercentage);
-            throw new NumberIsTooSmallException(window, minWindow, true);
+            throw new MathIllegalArgumentException(LocalizedCoreFormats.NUMBER_TOO_SMALL, window, minWindow);
         }
     }
 

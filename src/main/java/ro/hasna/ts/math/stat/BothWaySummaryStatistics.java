@@ -15,12 +15,15 @@
  */
 package ro.hasna.ts.math.stat;
 
-import org.apache.commons.math3.exception.InsufficientDataException;
-import org.apache.commons.math3.stat.descriptive.StatisticalSummary;
-import org.apache.commons.math3.stat.descriptive.rank.Max;
-import org.apache.commons.math3.stat.descriptive.rank.Min;
-import org.apache.commons.math3.util.FastMath;
+import lombok.Getter;
+import org.hipparchus.exception.LocalizedCoreFormats;
+import org.hipparchus.exception.MathIllegalArgumentException;
+import org.hipparchus.stat.descriptive.StatisticalSummary;
+import org.hipparchus.stat.descriptive.rank.Max;
+import org.hipparchus.stat.descriptive.rank.Min;
+import org.hipparchus.util.FastMath;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 /**
@@ -29,10 +32,13 @@ import java.io.Serializable;
  * @since 0.17
  */
 public class BothWaySummaryStatistics implements StatisticalSummary, Serializable, Cloneable {
+    @Serial
     private static final long serialVersionUID = -8419769227216721345L;
     private final Max max;
     private final Min min;
+    @Getter
     private long n;
+    @Getter
     private double sum;
     private double sumSquares;
     private boolean removeMade;
@@ -58,7 +64,7 @@ public class BothWaySummaryStatistics implements StatisticalSummary, Serializabl
 
     public void removeValue(double d) {
         if (n == 0) {
-            throw new InsufficientDataException();
+            throw new MathIllegalArgumentException(LocalizedCoreFormats.INSUFFICIENT_DATA);
         }
 
         sum -= d;
@@ -104,16 +110,6 @@ public class BothWaySummaryStatistics implements StatisticalSummary, Serializabl
     @Override
     public double getMin() {
         return min.getResult();
-    }
-
-    @Override
-    public long getN() {
-        return n;
-    }
-
-    @Override
-    public double getSum() {
-        return sum;
     }
 
     @Override

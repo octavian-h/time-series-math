@@ -15,11 +15,13 @@
  */
 package ro.hasna.ts.math.ml.distance.util;
 
-import org.apache.commons.math3.ml.distance.DistanceMeasure;
+import org.hipparchus.distance.DistanceMeasure;
 import org.junit.jupiter.api.Assertions;
 import ro.hasna.ts.math.ml.distance.GenericDistanceMeasure;
 import ro.hasna.ts.math.representation.GenericTransformer;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
+
+import java.io.Serial;
 
 
 public class DistanceTester {
@@ -36,7 +38,8 @@ public class DistanceTester {
     }
 
     public <T> DistanceTester withGenericDistanceMeasure(final GenericDistanceMeasure<T[]> distance, final GenericTransformer<double[], T[]> transformer) {
-        this.distance = new GenericDistanceMeasure<double[]>() {
+        this.distance = new GenericDistanceMeasure<>() {
+            @Serial
             private static final long serialVersionUID = -7602963003446517879L;
 
             @Override
@@ -64,7 +67,8 @@ public class DistanceTester {
     }
 
     public DistanceTester withDistanceMeasure(final DistanceMeasure distance) {
-        this.distance = new GenericDistanceMeasure<double[]>() {
+        this.distance = new GenericDistanceMeasure<>() {
+            @Serial
             private static final long serialVersionUID = -7065467026544814688L;
 
             @Override

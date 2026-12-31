@@ -15,7 +15,7 @@
  */
 package ro.hasna.ts.math.filter;
 
-import org.apache.commons.math3.exception.DimensionMismatchException;
+import org.hipparchus.exception.MathIllegalArgumentException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
@@ -27,13 +27,13 @@ public class MovingAverageFilterTest {
 
     @Test
     public void testConstructor1() {
-        Throwable exception = assertThrows(DimensionMismatchException.class, () -> new MovingAverageFilter(2, true, new double[]{}));
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new MovingAverageFilter(2, true, new double[]{}));
         assertThat(exception.getMessage()).contains("0 != 5");
     }
 
     @Test
     public void testConstructor2() {
-        Throwable exception = assertThrows(DimensionMismatchException.class, () -> new MovingAverageFilter(2, false, new double[]{}));
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new MovingAverageFilter(2, false, new double[]{}));
         assertThat(exception.getMessage()).contains("0 != 2");
     }
 

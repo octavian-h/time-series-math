@@ -15,7 +15,7 @@
  */
 package ro.hasna.ts.math.representation;
 
-import org.apache.commons.math3.exception.NumberIsTooSmallException;
+import org.hipparchus.exception.MathIllegalArgumentException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.exception.ArrayLengthIsTooSmallException;
@@ -30,7 +30,7 @@ public class AdaptivePiecewiseConstantApproximationTest {
 
     @Test
     public void testConstructor() {
-        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> new AdaptivePiecewiseConstantApproximation(0));
+        Throwable exception = assertThrows(MathIllegalArgumentException.class, () -> new AdaptivePiecewiseConstantApproximation(0));
         assertThat(exception.getMessage()).contains("0 is smaller than the minimum (1)");
     }
 

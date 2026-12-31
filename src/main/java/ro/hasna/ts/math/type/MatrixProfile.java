@@ -16,7 +16,8 @@
 package ro.hasna.ts.math.type;
 
 import lombok.Data;
-import org.apache.commons.math3.exception.DimensionMismatchException;
+import org.hipparchus.exception.LocalizedCoreFormats;
+import org.hipparchus.exception.MathIllegalArgumentException;
 
 @Data
 public class MatrixProfile implements Cloneable {
@@ -25,7 +26,7 @@ public class MatrixProfile implements Cloneable {
 
     public MatrixProfile(double[] profile, int[] indexProfile) {
         if (profile.length != indexProfile.length) {
-            throw new DimensionMismatchException(profile.length, indexProfile.length);
+            throw new MathIllegalArgumentException(LocalizedCoreFormats.DIMENSIONS_MISMATCH, profile.length, indexProfile.length);
         }
 
         this.profile = profile;

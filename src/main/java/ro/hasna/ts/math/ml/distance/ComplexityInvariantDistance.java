@@ -15,7 +15,10 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.apache.commons.math3.util.FastMath;
+import lombok.Getter;
+import org.hipparchus.util.FastMath;
+
+import java.io.Serial;
 
 /**
  * Apply a complexity factor to the base distance.
@@ -28,7 +31,9 @@ import org.apache.commons.math3.util.FastMath;
  * @since 0.14
  */
 public class ComplexityInvariantDistance implements GenericDistanceMeasure<double[]> {
+    @Serial
     private static final long serialVersionUID = 8279756267007620217L;
+    @Getter
     private final GenericDistanceMeasure<double[]> baseDistance;
 
     public ComplexityInvariantDistance(GenericDistanceMeasure<double[]> baseDistance) {
@@ -70,9 +75,5 @@ public class ComplexityInvariantDistance implements GenericDistanceMeasure<doubl
             sum += (v[i + 1] - v[i]) * (v[i + 1] - v[i]);
         }
         return FastMath.sqrt(sum);
-    }
-
-    public GenericDistanceMeasure<double[]> getBaseDistance() {
-        return baseDistance;
     }
 }
