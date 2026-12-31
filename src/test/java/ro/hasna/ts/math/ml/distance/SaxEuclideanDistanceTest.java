@@ -17,10 +17,10 @@ package ro.hasna.ts.math.ml.distance;
 
 import org.apache.commons.math3.exception.DimensionMismatchException;
 import org.apache.commons.math3.ml.distance.DistanceMeasure;
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.ml.distance.util.DistanceTester;
 import ro.hasna.ts.math.representation.SymbolicAggregateApproximation;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
@@ -32,13 +32,13 @@ public class SaxEuclideanDistanceTest {
     private SaxEuclideanDistance distance;
     private SymbolicAggregateApproximation sax;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         sax = new SymbolicAggregateApproximation(8, 16);
         distance = new SaxEuclideanDistance(sax);
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         distance = null;
         sax = null;
@@ -69,7 +69,7 @@ public class SaxEuclideanDistanceTest {
 
         double result = distance.compute(sax.transform(a), sax.transform(b));
 
-        Assert.assertEquals(0, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(0, result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -79,6 +79,6 @@ public class SaxEuclideanDistanceTest {
 
         double result = distance.compute(a, b, 1);
 
-        Assert.assertEquals(Double.POSITIVE_INFINITY, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(Double.POSITIVE_INFINITY, result, TimeSeriesPrecision.EPSILON);
     }
 }

@@ -46,17 +46,32 @@ public class ZNormalizer implements Normalizer {
 
     /**
      * {@inheritDoc}
+     * A constant series is normalized to zeros.
      */
     @Override
     public double[] normalize(double[] values) {
+        int length = values.length;
+        double[] normalizedValues = new double[length];
+        // compared directly because rounding can give a tiny non-zero standard deviation
+        if (isConstant(values)) {
+            return normalizedValues;
+        }
+
         double m = mean.evaluate(values);
         double sd = standardDeviation.evaluate(values, m);
 
-        int length = values.length;
-        double[] normalizedValues = new double[length];
         for (int i = 0; i < length; i++) {
             normalizedValues[i] = (values[i] - m) / sd;
         }
         return normalizedValues;
+    }
+
+    private boolean isConstant(double[] values) {
+        for (int i = 1; i < values.length; i++) {
+            if (values[i] != values[0]) {
+                return false;
+            }
+        }
+        return true;
     }
 }

@@ -73,6 +73,7 @@ public class StompTransformer extends SelfJoinAbstractMatrixProfileTransformer {
         first.addValue(input[i + window - 1]);
         first.removeValue(input[i - 1]);
         BothWaySummaryStatistics secondClone = second.clone();
+        boolean[] constant = findConstantWindows(input);
 
         for (int j = n - 1; j >= i + skip; j--) {
             if (j < n - 1) {
@@ -82,7 +83,7 @@ public class StompTransformer extends SelfJoinAbstractMatrixProfileTransformer {
             double prev = input[i - 1] * input[j - 1];
             double next = input[i + window - 1] * input[j + window - 1];
             productSums[j] = productSums[j - 1] - prev + next;
-            distanceProfile[j] = computeNormalizedDistance(productSums[j], first, secondClone);
+            distanceProfile[j] = computeNormalizedDistance(productSums[j], first, secondClone, constant[i], constant[j]);
         }
     }
 

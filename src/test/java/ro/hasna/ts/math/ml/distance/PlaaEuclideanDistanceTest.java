@@ -15,10 +15,10 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.ml.distance.util.DistanceTester;
 import ro.hasna.ts.math.normalization.ZNormalizer;
 import ro.hasna.ts.math.representation.PiecewiseLinearAggregateApproximation;
@@ -32,20 +32,20 @@ public class PlaaEuclideanDistanceTest {
     private PlaaEuclideanDistance distance;
     private PiecewiseLinearAggregateApproximation plaa;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         plaa = new PiecewiseLinearAggregateApproximation(8);
         distance = new PlaaEuclideanDistance();
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         distance = null;
         plaa = null;
     }
 
     @Test
-    public void testTriangleInequality() throws Exception {
+    public void testTriangleInequality() {
         new DistanceTester().withGenericDistanceMeasure(distance, plaa)
                 .testTriangleInequality();
     }
@@ -64,7 +64,7 @@ public class PlaaEuclideanDistanceTest {
         ZNormalizer normalizer = new ZNormalizer();
         double result = distance.compute(plaa.transform(normalizer.normalize(a)), plaa.transform(normalizer.normalize(b)));
 
-        Assert.assertEquals(0, result, 0.1);
+        Assertions.assertEquals(0, result, 0.1);
     }
 
     @Test
@@ -83,6 +83,6 @@ public class PlaaEuclideanDistanceTest {
 
         double result = distance.compute(a, b, 3);
 
-        Assert.assertEquals(Double.POSITIVE_INFINITY, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(Double.POSITIVE_INFINITY, result, TimeSeriesPrecision.EPSILON);
     }
 }

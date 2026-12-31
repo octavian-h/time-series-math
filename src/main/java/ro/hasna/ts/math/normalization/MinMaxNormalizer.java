@@ -68,7 +68,8 @@ public class MinMaxNormalizer implements Normalizer {
             }
         }
 
-        double aux = (max - min) / (initialMax - initialMin);
+        // a constant series is mapped to the new minimum
+        double aux = initialMax == initialMin ? 0 : (max - min) / (initialMax - initialMin);
         for (int i = 0; i < values.length; i++) {
             result[i] = (values[i] - initialMin) * aux + min;
         }

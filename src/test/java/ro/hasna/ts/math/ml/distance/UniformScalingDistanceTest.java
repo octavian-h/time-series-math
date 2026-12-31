@@ -16,50 +16,47 @@
 package ro.hasna.ts.math.ml.distance;
 
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
-import org.junit.*;
-import org.junit.rules.ExpectedException;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.ml.distance.util.DistanceTester;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 
 public class UniformScalingDistanceTest {
-    @Rule
-    public ExpectedException thrown = ExpectedException.none();
 
     private UniformScalingDistance distance;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         distance = new UniformScalingDistance(0.5, 1.5, 11);
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         distance = null;
     }
 
     @Test
     public void testMinScalingBelowZero() {
-        thrown.expect(NumberIsTooSmallException.class);
-        thrown.expectMessage("0 is smaller than, or equal to, the minimum (0)");
-
-        new UniformScalingDistance(0, 1.5, 4);
+        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> new UniformScalingDistance(0, 1.5, 4));
+        assertThat(exception.getMessage()).contains("0 is smaller than, or equal to, the minimum (0)");
     }
 
     @Test
     public void testMaxScalingBelowMinScaling() {
-        thrown.expect(NumberIsTooSmallException.class);
-        thrown.expectMessage("0 is smaller than the minimum (1.5)");
-
-        new UniformScalingDistance(1.5, 0, 4);
+        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> new UniformScalingDistance(1.5, 0, 4));
+        assertThat(exception.getMessage()).contains("0 is smaller than the minimum (1.5)");
     }
 
     @Test
     public void testStepsBelowOne() {
-        thrown.expect(NumberIsTooSmallException.class);
-        thrown.expectMessage("0 is smaller than the minimum (1)");
-
-        new UniformScalingDistance(0.1, 1.5, 0);
+        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> new UniformScalingDistance(0.1, 1.5, 0));
+        assertThat(exception.getMessage()).contains("0 is smaller than the minimum (1)");
     }
 
     @Test
@@ -95,7 +92,7 @@ public class UniformScalingDistanceTest {
 
         double result = distance.compute(a, b, 11);
 
-        Assert.assertEquals(10, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(10, result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -110,7 +107,7 @@ public class UniformScalingDistanceTest {
 
         double result = distance.compute(a, b, 11);
 
-        Assert.assertEquals(10, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(10, result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -121,7 +118,7 @@ public class UniformScalingDistanceTest {
 
         double result = dist.compute(a, b, 11);
 
-        Assert.assertEquals(0, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(0, result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -132,6 +129,6 @@ public class UniformScalingDistanceTest {
 
         double result = dist.compute(a, b, 11);
 
-        Assert.assertEquals(0, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(0, result, TimeSeriesPrecision.EPSILON);
     }
 }

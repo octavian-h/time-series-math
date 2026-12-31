@@ -15,10 +15,10 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.ml.distance.util.DistanceTester;
 import ro.hasna.ts.math.representation.AdaptivePiecewiseConstantApproximation;
 import ro.hasna.ts.math.type.MeanLastPair;
@@ -28,26 +28,26 @@ public class ApcaEuclideanDistanceTest {
     private ApcaEuclideanDistance distance;
     private AdaptivePiecewiseConstantApproximation apca;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         apca = new AdaptivePiecewiseConstantApproximation(8);
         distance = new ApcaEuclideanDistance();
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         distance = null;
         apca = null;
     }
 
     @Test
-    public void testTriangleInequality() throws Exception {
+    public void testTriangleInequality() {
         new DistanceTester().withGenericDistanceMeasure(distance, apca)
                 .testTriangleInequality();
     }
 
     @Test
-    public void testEquality() throws Exception {
+    public void testEquality() {
         new DistanceTester().withGenericDistanceMeasure(distance, apca)
                 .testEquality();
     }
@@ -68,6 +68,6 @@ public class ApcaEuclideanDistanceTest {
 
         double result = distance.compute(a, b, 10);
 
-        Assert.assertEquals(Double.POSITIVE_INFINITY, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(Double.POSITIVE_INFINITY, result, TimeSeriesPrecision.EPSILON);
     }
 }

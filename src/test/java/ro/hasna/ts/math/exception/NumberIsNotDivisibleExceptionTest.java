@@ -15,8 +15,8 @@
  */
 package ro.hasna.ts.math.exception;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.representation.PiecewiseAggregateApproximation;
 
 public class NumberIsNotDivisibleExceptionTest {
@@ -28,8 +28,8 @@ public class NumberIsNotDivisibleExceptionTest {
             double[] v = {1, 2, 3, 4, 5};
             paa.transform(v);
         } catch (NumberIsNotDivisibleException e) {
-            Assert.assertEquals(4, e.getFactor().intValue());
-            Assert.assertEquals("5 is not divisible with 4", e.getMessage());
+            Assertions.assertEquals(4, e.getFactor().intValue());
+            Assertions.assertEquals("5 is not divisible with 4", e.getMessage());
         }
     }
 }

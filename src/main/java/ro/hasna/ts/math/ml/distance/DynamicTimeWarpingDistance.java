@@ -17,12 +17,10 @@ package ro.hasna.ts.math.ml.distance;
 
 import org.apache.commons.math3.exception.OutOfRangeException;
 import org.apache.commons.math3.util.FastMath;
+import ro.hasna.ts.math.exception.ArrayLengthIsTooSmallException;
 import ro.hasna.ts.math.exception.util.LocalizableMessages;
 import ro.hasna.ts.math.normalization.Normalizer;
 import ro.hasna.ts.math.normalization.ZNormalizer;
-
-import java.util.Deque;
-import java.util.LinkedList;
 
 /**
  * Calculates the distance between two vectors using Dynamic Time Warping.
@@ -70,10 +68,14 @@ public class DynamicTimeWarpingDistance implements GenericDistanceMeasure<double
             b = normalizer.normalize(b);
         }
         int n = a.length;
+        if (n < 1) {
+            throw new ArrayLengthIsTooSmallException(n, 1, true);
+        }
         int radius = (int) (n * radiusPercentage);
         double transformedCutOff = distance(cutOffValue, 0);
 
-        if (computeModifiedKimLowerBound(a, b, n, transformedCutOff) == Double.POSITIVE_INFINITY) {
+        // LB_Kim uses 3 points from each end, which must not overlap
+        if (n >= 6 && computeModifiedKimLowerBound(a, b, n, transformedCutOff) == Double.POSITIVE_INFINITY) {
             return Double.POSITIVE_INFINITY;
         }
 
@@ -235,43 +237,47 @@ public class DynamicTimeWarpingDistance implements GenericDistanceMeasure<double
         double[] lower = new double[n];
         int i;
 
-        Deque<Integer> upperList = new LinkedList<>();
-        Deque<Integer> lowerList = new LinkedList<>();
-        upperList.addLast(0);
-        lowerList.addLast(0);
+        // deques of indices stored as [head, tail); each index is added once, so n slots are enough
+        int[] upperQueue = new int[n];
+        int[] lowerQueue = new int[n];
+        int upperHead = 0, upperTail = 1;
+        int lowerHead = 0, lowerTail = 1;
         for (i = 1; i < n; i++) {
             if (i >= w) {
-                upper[i - w] = v[upperList.getFirst()];
-                lower[i - w] = v[lowerList.getFirst()];
+                upper[i - w] = v[upperQueue[upperHead]];
+                lower[i - w] = v[lowerQueue[lowerHead]];
             }
             if (v[i] > v[i - 1]) {
-                upperList.removeLast();
-                while (!upperList.isEmpty() && v[i] > v[upperList.getLast()]) {
-                    upperList.removeLast();
+                upperTail--;
+                while (upperTail > upperHead && v[i] > v[upperQueue[upperTail - 1]]) {
+                    upperTail--;
                 }
             } else {
-                lowerList.removeLast();
-                while (!lowerList.isEmpty() && v[i] < v[lowerList.getLast()]) {
-                    lowerList.removeLast();
+                lowerTail--;
+                while (lowerTail > lowerHead && v[i] < v[lowerQueue[lowerTail - 1]]) {
+                    lowerTail--;
                 }
             }
-            upperList.addLast(i);
-            lowerList.addLast(i);
-            if (i == 2 * w + upperList.getFirst()) {
-                upperList.removeFirst();
-            } else if (i == 2 * w + lowerList.getFirst()) {
-                lowerList.removeFirst();
+            upperQueue[upperTail++] = i;
+            lowerQueue[lowerTail++] = i;
+            if (i == 2 * w + upperQueue[upperHead]) {
+                upperHead++;
+            } else if (i == 2 * w + lowerQueue[lowerHead]) {
+                lowerHead++;
             }
         }
 
         for (i = n; i < n + w; i++) {
-            upper[i - w] = v[upperList.getFirst()];
-            lower[i - w] = v[lowerList.getFirst()];
-            if (i - upperList.getFirst() >= 2 * w) {
-                upperList.removeFirst();
+            // the window can be longer than the series
+            if (i >= w) {
+                upper[i - w] = v[upperQueue[upperHead]];
+                lower[i - w] = v[lowerQueue[lowerHead]];
             }
-            if (i - lowerList.getFirst() >= 2 * w) {
-                lowerList.removeFirst();
+            if (i - upperQueue[upperHead] >= 2 * w) {
+                upperHead++;
+            }
+            if (i - lowerQueue[lowerHead] >= 2 * w) {
+                lowerHead++;
             }
         }
 
@@ -325,7 +331,9 @@ public class DynamicTimeWarpingDistance implements GenericDistanceMeasure<double
                 return Double.POSITIVE_INFINITY;
             }
 
-            System.arraycopy(cost, 0, prevCost, 0, w);
+            double[] swap = prevCost;
+            prevCost = cost;
+            cost = swap;
         }
 
         return postProcessDistance(prevCost[k - 1]);

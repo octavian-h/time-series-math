@@ -19,22 +19,25 @@ import org.apache.commons.math3.complex.Complex;
 import org.apache.commons.math3.transform.DftNormalization;
 import org.apache.commons.math3.transform.FastFourierTransformer;
 import org.apache.commons.math3.transform.TransformType;
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
 
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
 
-@RunWith(MockitoJUnitRunner.class)
+@MockitoSettings(strictness = Strictness.WARN)
+@ExtendWith(MockitoExtension.class)
 public class DiscreteFourierTransformTest {
 
     @InjectMocks
@@ -43,12 +46,12 @@ public class DiscreteFourierTransformTest {
     @Mock
     private FastFourierTransformer fastFourierTransformer;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         Mockito.when(fastFourierTransformer.transform(Mockito.<double[]>any(), Mockito.any())).thenReturn(new Complex[]{new Complex(0)});
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         discreteFourierTransform = null;
         fastFourierTransformer = null;
@@ -113,8 +116,8 @@ public class DiscreteFourierTransformTest {
             powerOfTwo = powerOfTwo << 1;
         }
 
-        Assert.assertEquals(amplitude, max, TimeSeriesPrecision.EPSILON);
-        Assert.assertEquals(signalFrequency, pos * samplingFrequency / powerOfTwo, TimeSeriesPrecision.EPSILON);
-        Assert.assertEquals(displacement, result[0], TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(amplitude, max, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(signalFrequency, pos * samplingFrequency / powerOfTwo, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(displacement, result[0], TimeSeriesPrecision.EPSILON);
     }
 }

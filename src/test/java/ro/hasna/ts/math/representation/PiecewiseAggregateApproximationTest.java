@@ -16,36 +16,33 @@
 package ro.hasna.ts.math.representation;
 
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.ExpectedException;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.exception.ArrayLengthIsTooSmallException;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 
 public class PiecewiseAggregateApproximationTest {
 
-    @Rule
-    public ExpectedException thrown = ExpectedException.none();
-
     @Test
     public void testConstructor() {
-        thrown.expect(NumberIsTooSmallException.class);
-        thrown.expectMessage("0 is smaller than the minimum (1)");
-
-        new PiecewiseAggregateApproximation(0);
+        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> new PiecewiseAggregateApproximation(0));
+        assertThat(exception.getMessage()).contains("0 is smaller than the minimum (1)");
     }
 
     @Test
     public void testTransformMoreSegmentsThanValues() {
-        thrown.expect(ArrayLengthIsTooSmallException.class);
-        thrown.expectMessage("3 is smaller than the minimum (4)");
+        Throwable exception = assertThrows(ArrayLengthIsTooSmallException.class, () -> {
 
-        PiecewiseAggregateApproximation paa = new PiecewiseAggregateApproximation(4);
-        double[] v = {1, 2, 3};
+            PiecewiseAggregateApproximation paa = new PiecewiseAggregateApproximation(4);
+            double[] v = {1, 2, 3};
 
-        paa.transform(v);
+            paa.transform(v);
+        });
+        assertThat(exception.getMessage()).contains("3 is smaller than the minimum (4)");
     }
 
     @Test
@@ -56,7 +53,7 @@ public class PiecewiseAggregateApproximationTest {
 
         double[] result = paa.transform(v);
 
-        Assert.assertArrayEquals(expected, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertArrayEquals(expected, result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -67,7 +64,7 @@ public class PiecewiseAggregateApproximationTest {
 
         double[] result = paa.transform(v);
 
-        Assert.assertArrayEquals(expected, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertArrayEquals(expected, result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -78,7 +75,7 @@ public class PiecewiseAggregateApproximationTest {
 
         double[] result = paa.transform(v);
 
-        Assert.assertArrayEquals(expected, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertArrayEquals(expected, result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -92,6 +89,6 @@ public class PiecewiseAggregateApproximationTest {
 
         double[] result = paa.transform(v);
 
-        Assert.assertArrayEquals(expected, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertArrayEquals(expected, result, TimeSeriesPrecision.EPSILON);
     }
 }

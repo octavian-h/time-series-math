@@ -18,18 +18,21 @@ package ro.hasna.ts.math.normalization;
 import org.apache.commons.math3.stat.descriptive.moment.Mean;
 import org.apache.commons.math3.stat.descriptive.moment.StandardDeviation;
 import org.apache.commons.math3.util.FastMath;
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentMatchers;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
 
 
-@RunWith(MockitoJUnitRunner.class)
+@MockitoSettings(strictness = Strictness.WARN)
+@ExtendWith(MockitoExtension.class)
 public class ZNormalizerTest {
     @InjectMocks
     private ZNormalizer normalizer;
@@ -60,6 +63,13 @@ public class ZNormalizerTest {
 
         double[] out = normalizer.normalize(v);
 
-        Assert.assertArrayEquals(expected, out, TimeSeriesPrecision.EPSILON);
+        Assertions.assertArrayEquals(expected, out, TimeSeriesPrecision.EPSILON);
+    }
+
+    @Test
+    public void testNormalizeConstantSeries() {
+        double[] out = new ZNormalizer().normalize(new double[]{0.1, 0.1, 0.1});
+
+        Assertions.assertArrayEquals(new double[3], out, 0);
     }
 }

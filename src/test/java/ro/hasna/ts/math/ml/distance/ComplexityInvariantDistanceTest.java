@@ -15,10 +15,10 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.ml.distance.util.DistanceTester;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
 
@@ -26,12 +26,12 @@ public class ComplexityInvariantDistanceTest {
 
     private ComplexityInvariantDistance distance;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         distance = new ComplexityInvariantDistance(new EuclideanDistanceAdapter());
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         distance = null;
     }
@@ -41,17 +41,17 @@ public class ComplexityInvariantDistanceTest {
         EuclideanDistanceAdapter ed = new EuclideanDistanceAdapter();
         ComplexityInvariantDistance cid = new ComplexityInvariantDistance(ed);
 
-        Assert.assertEquals(ed, cid.getBaseDistance());
+        Assertions.assertEquals(ed, cid.getBaseDistance());
     }
 
     @Test
-    public void testEquality() throws Exception {
+    public void testEquality() {
         new DistanceTester().withGenericDistanceMeasure(distance)
                 .testEquality();
     }
 
     @Test
-    public void testOverflow() throws Exception {
+    public void testOverflow() {
         new DistanceTester().withGenericDistanceMeasure(distance)
                 .withVectorLength(100)
                 .withOffset(2)
@@ -60,7 +60,7 @@ public class ComplexityInvariantDistanceTest {
     }
 
     @Test
-    public void testResult() throws Exception {
+    public void testResult() {
         new DistanceTester().withGenericDistanceMeasure(distance)
                 .withVectorLength(100)
                 .withOffset(2)
@@ -78,7 +78,7 @@ public class ComplexityInvariantDistanceTest {
         double r1 = distance.compute(a, b); // ED = sqrt(20)
         double r2 = distance.compute(a, c); // ED = sqrt(6)
 
-        Assert.assertEquals(20, r1 * r1, TimeSeriesPrecision.EPSILON);
-        Assert.assertEquals(24, r2 * r2, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(20, r1 * r1, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(24, r2 * r2, TimeSeriesPrecision.EPSILON);
     }
 }

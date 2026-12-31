@@ -16,48 +16,46 @@
 package ro.hasna.ts.math.representation;
 
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.ExpectedException;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.exception.ArrayLengthIsNotDivisibleException;
 import ro.hasna.ts.math.exception.ArrayLengthIsTooSmallException;
 import ro.hasna.ts.math.type.MeanSlopePair;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 
 public class PiecewiseLinearAggregateApproximationTest {
 
-    @Rule
-    public ExpectedException thrown = ExpectedException.none();
-
     @Test
     public void testConstructor() {
-        thrown.expect(NumberIsTooSmallException.class);
-        thrown.expectMessage("0 is smaller than the minimum (1)");
-
-        new PiecewiseLinearAggregateApproximation(0);
+        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> new PiecewiseLinearAggregateApproximation(0));
+        assertThat(exception.getMessage()).contains("0 is smaller than the minimum (1)");
     }
 
     @Test
     public void testTransformMoreSegmentsThanValues() {
-        thrown.expect(ArrayLengthIsTooSmallException.class);
-        thrown.expectMessage("3 is smaller than the minimum (4)");
+        Throwable exception = assertThrows(ArrayLengthIsTooSmallException.class, () -> {
 
-        PiecewiseLinearAggregateApproximation plaa = new PiecewiseLinearAggregateApproximation(4);
-        double[] v = {1, 2, 3};
+            PiecewiseLinearAggregateApproximation plaa = new PiecewiseLinearAggregateApproximation(4);
+            double[] v = {1, 2, 3};
 
-        plaa.transform(v);
+            plaa.transform(v);
+        });
+        assertThat(exception.getMessage()).contains("3 is smaller than the minimum (4)");
     }
 
     @Test
     public void testTransformSegmentsNotDivisible() {
-        thrown.expect(ArrayLengthIsNotDivisibleException.class);
-        thrown.expectMessage("5 is not divisible with 4");
+        Throwable exception = assertThrows(ArrayLengthIsNotDivisibleException.class, () -> {
 
-        PiecewiseLinearAggregateApproximation plaa = new PiecewiseLinearAggregateApproximation(4);
-        double[] v = {1, 2, 3, 4, 5};
+            PiecewiseLinearAggregateApproximation plaa = new PiecewiseLinearAggregateApproximation(4);
+            double[] v = {1, 2, 3, 4, 5};
 
-        plaa.transform(v);
+            plaa.transform(v);
+        });
+        assertThat(exception.getMessage()).contains("5 is not divisible with 4");
     }
 
     @Test
@@ -68,6 +66,6 @@ public class PiecewiseLinearAggregateApproximationTest {
 
         MeanSlopePair[] result = plaa.transform(v);
 
-        Assert.assertArrayEquals(expected, result);
+        Assertions.assertArrayEquals(expected, result);
     }
 }

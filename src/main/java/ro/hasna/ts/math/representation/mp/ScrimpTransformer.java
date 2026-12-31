@@ -60,9 +60,10 @@ public class ScrimpTransformer extends SelfJoinAbstractMatrixProfileTransformer 
 
         int numDiagonals = n - skip - 1;
         int[] indices = generateRandomIndices(numDiagonals);
+        boolean[] constant = findConstantWindows(input);
         for (int i = 0; i < numDiagonals; i++) {
             int indexB = indices[i] + skip;
-            computeNextNormalizedDistanceProfile(input, input, indexB, n, productSums[indexB], distanceProfile);
+            computeNextNormalizedDistanceProfile(input, input, indexB, n, productSums[indexB], distanceProfile, constant);
             updateMatrixProfileFromDiagonalDistanceProfile(distanceProfile, indexB, n, mp, callback);
         }
 
@@ -70,7 +71,7 @@ public class ScrimpTransformer extends SelfJoinAbstractMatrixProfileTransformer 
         return mp;
     }
 
-    protected void computeNextNormalizedDistanceProfile(double[] a, double[] b, int indexB, int n, double prevProductSum, double[] distanceProfile) {
+    protected void computeNextNormalizedDistanceProfile(double[] a, double[] b, int indexB, int n, double prevProductSum, double[] distanceProfile, boolean[] constant) {
         BothWaySummaryStatistics first = new BothWaySummaryStatistics();
         int indexA = 0;
         BothWaySummaryStatistics second = new BothWaySummaryStatistics();
@@ -89,7 +90,7 @@ public class ScrimpTransformer extends SelfJoinAbstractMatrixProfileTransformer 
             indexA++;
             indexB++;
 
-            distanceProfile[indexB] = computeNormalizedDistance(prevProductSum, first, second);
+            distanceProfile[indexB] = computeNormalizedDistance(prevProductSum, first, second, constant[indexA], constant[indexB]);
         }
     }
 

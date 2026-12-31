@@ -17,27 +17,28 @@ package ro.hasna.ts.math.ml.distance;
 
 import org.apache.commons.math3.ml.distance.EuclideanDistance;
 import org.apache.commons.math3.util.FastMath;
-import org.junit.*;
-import org.junit.rules.ExpectedException;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.ml.distance.util.DistanceTester;
 import ro.hasna.ts.math.normalization.ZNormalizer;
 import ro.hasna.ts.math.representation.mp.MatrixProfileTransformer;
+import ro.hasna.ts.math.util.FileUtil;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
 
 import java.util.Locale;
 import java.util.Scanner;
 
 public class MatrixProfileDistanceTest {
-    @Rule
-    public ExpectedException thrown = ExpectedException.none();
     private MatrixProfileDistance distance;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         distance = new MatrixProfileDistance(32);
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         distance = null;
     }
@@ -62,7 +63,7 @@ public class MatrixProfileDistanceTest {
         MatrixProfileDistance tmp = new MatrixProfileDistance(new MatrixProfileTransformer(3, 0, false), 0.05);
         double result = tmp.compute(a, b);
 
-        Assert.assertEquals(FastMath.sqrt(2), result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(FastMath.sqrt(2), result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -80,7 +81,7 @@ public class MatrixProfileDistanceTest {
         EuclideanDistance ed = new EuclideanDistance();
         double expected = ed.compute(aNormalize, bNormalize);
 
-        Assert.assertEquals(expected, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(expected, result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -88,14 +89,14 @@ public class MatrixProfileDistanceTest {
         MatrixProfileDistance mpd = new MatrixProfileDistance(64);
         int m = 128;
 
-        Scanner dataScanner = new Scanner(getClass().getResourceAsStream("/data-100k.txt")).useLocale(Locale.ENGLISH);
+        Scanner dataScanner = new Scanner(FileUtil.data100k()).useLocale(Locale.ENGLISH);
         double[] data = new double[m];
         double[] copy = new double[m];
         for (int i = 0; i < m && dataScanner.hasNextDouble(); i++) {
             data[i] = dataScanner.nextDouble();
         }
 
-        Scanner queryScanner = new Scanner(getClass().getResourceAsStream("/query-128.txt")).useLocale(Locale.ENGLISH);
+        Scanner queryScanner = new Scanner(FileUtil.query128()).useLocale(Locale.ENGLISH);
         double[] query = new double[m];
         for (int i = 0; i < m && queryScanner.hasNextDouble(); i++) {
             query[i] = queryScanner.nextDouble();
@@ -124,7 +125,7 @@ public class MatrixProfileDistanceTest {
 
 //        System.out.println("duration=" + duration);
 
-        Assert.assertEquals(48002, posMin);
-        Assert.assertEquals(3.4811675327308373, min, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(48002, posMin);
+        Assertions.assertEquals(3.4811675327308373, min, TimeSeriesPrecision.EPSILON);
     }
 }

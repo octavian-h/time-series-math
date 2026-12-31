@@ -16,24 +16,19 @@
 package ro.hasna.ts.math.representation.mp;
 
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.ExpectedException;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.type.MatrixProfile;
 
 import java.util.function.Predicate;
 
-public class SelfJoinAbstractMatrixProfileTransformerTest {
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-    @Rule
-    public ExpectedException thrown = ExpectedException.none();
+public class SelfJoinAbstractMatrixProfileTransformerTest {
 
     @Test
     public void constructor_withSmallWindow() {
-        thrown.expect(NumberIsTooSmallException.class);
-        thrown.expectMessage("3 is smaller than the minimum (4)");
-
-        new SelfJoinAbstractMatrixProfileTransformer(3) {
+        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> new SelfJoinAbstractMatrixProfileTransformer(3) {
             private static final long serialVersionUID = 7691413957352355633L;
 
             @Override
@@ -45,15 +40,13 @@ public class SelfJoinAbstractMatrixProfileTransformerTest {
             protected MatrixProfile computeMatrixProfile(double[] input, int skip, Predicate<MatrixProfile> callback) {
                 return null;
             }
-        };
+        });
+        assertThat(exception.getMessage()).contains("3 is smaller than the minimum (4)");
     }
 
     @Test
     public void constructor_withSmallExclusionZonePercentage() {
-        thrown.expect(NumberIsTooSmallException.class);
-        thrown.expectMessage("4 is smaller than the minimum (10)");
-
-        new SelfJoinAbstractMatrixProfileTransformer(4, 0.1, false) {
+        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> new SelfJoinAbstractMatrixProfileTransformer(4, 0.1, false) {
             private static final long serialVersionUID = -932685352427204784L;
 
             @Override
@@ -65,26 +58,27 @@ public class SelfJoinAbstractMatrixProfileTransformerTest {
             protected MatrixProfile computeMatrixProfile(double[] input, int skip, Predicate<MatrixProfile> callback) {
                 return null;
             }
-        };
+        });
+        assertThat(exception.getMessage()).contains("4 is smaller than the minimum (10)");
     }
 
     @Test
     public void transform_withSmallInput() {
-        thrown.expect(NumberIsTooSmallException.class);
-        thrown.expectMessage("4 is smaller than the minimum (5)");
+        Throwable exception = assertThrows(NumberIsTooSmallException.class, () ->
 
-        new SelfJoinAbstractMatrixProfileTransformer(4) {
-            private static final long serialVersionUID = -2772945411191715308L;
+                new SelfJoinAbstractMatrixProfileTransformer(4) {
+                    private static final long serialVersionUID = -2772945411191715308L;
 
-            @Override
-            protected MatrixProfile computeNormalizedMatrixProfile(double[] input, int skip, Predicate<MatrixProfile> callback) {
-                return null;
-            }
+                    @Override
+                    protected MatrixProfile computeNormalizedMatrixProfile(double[] input, int skip, Predicate<MatrixProfile> callback) {
+                        return null;
+                    }
 
-            @Override
-            protected MatrixProfile computeMatrixProfile(double[] input, int skip, Predicate<MatrixProfile> callback) {
-                return null;
-            }
-        }.transform(new double[4]);
+                    @Override
+                    protected MatrixProfile computeMatrixProfile(double[] input, int skip, Predicate<MatrixProfile> callback) {
+                        return null;
+                    }
+                }.transform(new double[4]));
+        assertThat(exception.getMessage()).contains("4 is smaller than the minimum (5)");
     }
 }

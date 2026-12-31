@@ -17,17 +17,20 @@ package ro.hasna.ts.math.representation;
 
 import org.apache.commons.math3.transform.FastCosineTransformer;
 import org.apache.commons.math3.transform.TransformType;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 
 
-@RunWith(MockitoJUnitRunner.class)
+@MockitoSettings(strictness = Strictness.WARN)
+@ExtendWith(MockitoExtension.class)
 public class DiscreteCosineTransformTest {
 
     @InjectMocks
@@ -36,12 +39,12 @@ public class DiscreteCosineTransformTest {
     @Mock
     private FastCosineTransformer fastCosineTransformer;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         Mockito.when(fastCosineTransformer.transform(Mockito.any(), Mockito.any())).thenReturn(new double[]{0});
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         discreteCosineTransform = null;
         fastCosineTransformer = null;

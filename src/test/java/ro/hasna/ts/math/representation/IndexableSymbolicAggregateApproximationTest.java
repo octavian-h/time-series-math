@@ -16,28 +16,24 @@
 package ro.hasna.ts.math.representation;
 
 import org.apache.commons.math3.exception.DimensionMismatchException;
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.ExpectedException;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.distribution.NormalDistributionDivider;
 import ro.hasna.ts.math.normalization.ZNormalizer;
 import ro.hasna.ts.math.type.SaxPair;
 
 import java.util.Random;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 
 public class IndexableSymbolicAggregateApproximationTest {
 
-    @Rule
-    public ExpectedException thrown = ExpectedException.none();
-
     @Test
     public void testConstructorException() {
-        thrown.expect(DimensionMismatchException.class);
-        thrown.expectMessage("5 != 4");
-
-        new IndexableSymbolicAggregateApproximation(4, new int[5]);
+        Throwable exception = assertThrows(DimensionMismatchException.class, () -> new IndexableSymbolicAggregateApproximation(4, new int[5]));
+        assertThat(exception.getMessage()).contains("5 != 4");
     }
 
     @Test
@@ -71,7 +67,7 @@ public class IndexableSymbolicAggregateApproximationTest {
                 new NormalDistributionDivider());
         SaxPair[] result = isax.transform(list);
 
-        Assert.assertArrayEquals(expected, result);
+        Assertions.assertArrayEquals(expected, result);
     }
 
     @Test
@@ -100,7 +96,7 @@ public class IndexableSymbolicAggregateApproximationTest {
         IndexableSymbolicAggregateApproximation isax = new IndexableSymbolicAggregateApproximation(8, alphabetSizes);
         SaxPair[] result = isax.transform(list);
 
-        Assert.assertArrayEquals(expected, result);
+        Assertions.assertArrayEquals(expected, result);
     }
 
     @Test
@@ -130,6 +126,6 @@ public class IndexableSymbolicAggregateApproximationTest {
         IndexableSymbolicAggregateApproximation isax = new IndexableSymbolicAggregateApproximation(8, alphabetSizes);
         SaxPair[] result = isax.transform(list);
 
-        Assert.assertArrayEquals(expected, result);
+        Assertions.assertArrayEquals(expected, result);
     }
 }

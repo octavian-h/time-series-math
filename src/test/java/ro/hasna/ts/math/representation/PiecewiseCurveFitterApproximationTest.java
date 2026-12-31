@@ -18,53 +18,54 @@ package ro.hasna.ts.math.representation;
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
 import org.apache.commons.math3.fitting.AbstractCurveFitter;
 import org.apache.commons.math3.fitting.PolynomialCurveFitter;
-import org.junit.*;
-import org.junit.rules.ExpectedException;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.exception.ArrayLengthIsTooSmallException;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 
 public class PiecewiseCurveFitterApproximationTest {
 
-    @Rule
-    public ExpectedException thrown = ExpectedException.none();
-
     private AbstractCurveFitter curveFitter;
 
     private static void assertMatrixEquals(double[][] expected, double[][] actual, double precision) {
-        Assert.assertEquals(expected.length, actual.length);
+        Assertions.assertEquals(expected.length, actual.length);
         for (int i = 0; i < expected.length; i++) {
-            Assert.assertArrayEquals(expected[i], actual[i], precision);
+            Assertions.assertArrayEquals(expected[i], actual[i], precision);
         }
     }
 
-    @Before
+    @BeforeEach
     public void setUp() {
         curveFitter = PolynomialCurveFitter.create(0).withMaxIterations(2);
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         curveFitter = null;
     }
 
     @Test
     public void testConstructor() {
-        thrown.expect(NumberIsTooSmallException.class);
-        thrown.expectMessage("0 is smaller than the minimum (1)");
-
-        new PiecewiseCurveFitterApproximation(0, curveFitter);
+        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> new PiecewiseCurveFitterApproximation(0, curveFitter));
+        assertThat(exception.getMessage()).contains("0 is smaller than the minimum (1)");
     }
 
     @Test
     public void testTransformMoreSegmentsThanValues() {
-        thrown.expect(ArrayLengthIsTooSmallException.class);
-        thrown.expectMessage("3 is smaller than the minimum (4)");
+        Throwable exception = assertThrows(ArrayLengthIsTooSmallException.class, () -> {
 
-        PiecewiseCurveFitterApproximation pcfa = new PiecewiseCurveFitterApproximation(4, curveFitter);
-        double[] v = {1, 2, 3};
+            PiecewiseCurveFitterApproximation pcfa = new PiecewiseCurveFitterApproximation(4, curveFitter);
+            double[] v = {1, 2, 3};
 
-        pcfa.transform(v);
+            pcfa.transform(v);
+        });
+        assertThat(exception.getMessage()).contains("3 is smaller than the minimum (4)");
     }
 
     @Test

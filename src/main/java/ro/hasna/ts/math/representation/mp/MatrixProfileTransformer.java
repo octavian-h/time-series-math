@@ -84,7 +84,7 @@ public class MatrixProfileTransformer extends AbstractMatrixProfileTransformer {
         computeFirstNormalizedDistanceProfile(a, first, b, second, skip, nb, productSums, distanceProfile);
         updateMatrixProfileFromDistanceProfile(distanceProfile, 0, skip, nb, fmp);
         for (int i = 1; i < na; i++) {
-            computeNextNormalizedDistanceProfile(a, first, i, b, second, skip, nb, distanceProfile, productSums);
+            computeNextNormalizedDistanceProfile(a, first, i, b, second, nb, distanceProfile, productSums);
             updateMatrixProfileFromDistanceProfile(distanceProfile, i, skip, nb, fmp);
         }
         sqrtMatrixProfile(fmp);
@@ -94,10 +94,12 @@ public class MatrixProfileTransformer extends AbstractMatrixProfileTransformer {
     /**
      * First is updated, second is not updated.
      */
-    private void computeNextNormalizedDistanceProfile(double[] a, BothWaySummaryStatistics first, int i, double[] b, BothWaySummaryStatistics second, int skip, int nb, double[] distanceProfile, double[] productSums) {
+    private void computeNextNormalizedDistanceProfile(double[] a, BothWaySummaryStatistics first, int i, double[] b, BothWaySummaryStatistics second, int nb, double[] distanceProfile, double[] productSums) {
         first.removeValue(a[i - 1]);
         first.addValue(a[i + window - 1]);
         BothWaySummaryStatistics secondClone = second.clone();
+        boolean constantA = findConstantWindows(a)[i];
+        boolean[] constantB = findConstantWindows(b);
 
         for (int j = nb - 1; j >= 1; j--) {
             if (j < nb - 1) {
@@ -107,7 +109,7 @@ public class MatrixProfileTransformer extends AbstractMatrixProfileTransformer {
             double prev = a[i - 1] * b[j - 1];
             double next = a[i + window - 1] * b[j + window - 1];
             productSums[j] = productSums[j - 1] - prev + next;
-            distanceProfile[j] = computeNormalizedDistance(productSums[j], first, secondClone);
+            distanceProfile[j] = computeNormalizedDistance(productSums[j], first, secondClone, constantA, constantB[j]);
         }
 
         secondClone.removeValue(b[window]);
@@ -117,7 +119,7 @@ public class MatrixProfileTransformer extends AbstractMatrixProfileTransformer {
             productSum += a[k + i] * b[k];
         }
         productSums[0] = productSum;
-        distanceProfile[0] = computeNormalizedDistance(productSums[0], first, secondClone);
+        distanceProfile[0] = computeNormalizedDistance(productSums[0], first, secondClone, constantA, constantB[0]);
     }
 
     private FullMatrixProfile computeFullMatrixProfile(double[] a, double[] b, int skip) {

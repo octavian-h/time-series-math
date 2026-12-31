@@ -15,9 +15,9 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.ml.distance.util.DistanceTester;
 
 
@@ -30,28 +30,28 @@ public abstract class MinkowskiDistanceAdapterTest {
     protected double expectedResult;
     private DistanceTester distanceTester;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         distanceTester = new DistanceTester().withGenericDistanceMeasure(distance);
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         distanceTester = null;
     }
 
     @Test
-    public void testTriangleInequality() throws Exception {
+    public void testTriangleInequality() {
         distanceTester.testTriangleInequality();
     }
 
     @Test
-    public void testEquality() throws Exception {
+    public void testEquality() {
         distanceTester.testEquality();
     }
 
     @Test
-    public void testOverflow() throws Exception {
+    public void testOverflow() {
         distanceTester.withVectorLength(vectorLength)
                 .withOffset(offset)
                 .withCutOffValue(overflowCutOffValue)
@@ -59,7 +59,7 @@ public abstract class MinkowskiDistanceAdapterTest {
     }
 
     @Test
-    public void testResult() throws Exception {
+    public void testResult() {
         distanceTester.withVectorLength(vectorLength)
                 .withOffset(offset)
                 .withCutOffValue(normalCutOffValue)

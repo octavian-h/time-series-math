@@ -15,22 +15,22 @@
  */
 package ro.hasna.ts.math.representation;
 
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
 
 
 public class DiscreteHaarWaveletTransformTest {
     private DiscreteHaarWaveletTransform waveletTransform;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         waveletTransform = new DiscreteHaarWaveletTransform();
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         waveletTransform = null;
     }
@@ -41,6 +41,6 @@ public class DiscreteHaarWaveletTransformTest {
         double[] result = waveletTransform.transform(v);
         double[] expected = {0, 8, 2, -2, -1, 1, 1, -1};
 
-        Assert.assertArrayEquals(expected, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertArrayEquals(expected, result, TimeSeriesPrecision.EPSILON);
     }
 }

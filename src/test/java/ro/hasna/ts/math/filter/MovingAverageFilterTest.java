@@ -16,31 +16,25 @@
 package ro.hasna.ts.math.filter;
 
 import org.apache.commons.math3.exception.DimensionMismatchException;
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.ExpectedException;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class MovingAverageFilterTest {
 
-    @Rule
-    public ExpectedException thrown = ExpectedException.none();
-
     @Test
     public void testConstructor1() {
-        thrown.expect(DimensionMismatchException.class);
-        thrown.expectMessage("0 != 5");
-
-        new MovingAverageFilter(2, true, new double[]{});
+        Throwable exception = assertThrows(DimensionMismatchException.class, () -> new MovingAverageFilter(2, true, new double[]{}));
+        assertThat(exception.getMessage()).contains("0 != 5");
     }
 
     @Test
     public void testConstructor2() {
-        thrown.expect(DimensionMismatchException.class);
-        thrown.expectMessage("0 != 2");
-
-        new MovingAverageFilter(2, false, new double[]{});
+        Throwable exception = assertThrows(DimensionMismatchException.class, () -> new MovingAverageFilter(2, false, new double[]{}));
+        assertThat(exception.getMessage()).contains("0 != 2");
     }
 
     @Test
@@ -51,7 +45,7 @@ public class MovingAverageFilterTest {
         Filter filter = new MovingAverageFilter(2);
         double[] result = filter.filter(v);
 
-        Assert.assertArrayEquals(expected, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertArrayEquals(expected, result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -63,7 +57,7 @@ public class MovingAverageFilterTest {
         Filter filter = new MovingAverageFilter(2, true, w);
         double[] result = filter.filter(v);
 
-        Assert.assertArrayEquals(expected, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertArrayEquals(expected, result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -74,7 +68,7 @@ public class MovingAverageFilterTest {
         Filter filter = new MovingAverageFilter(2, false, null);
         double[] result = filter.filter(v);
 
-        Assert.assertArrayEquals(expected, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertArrayEquals(expected, result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -86,6 +80,6 @@ public class MovingAverageFilterTest {
         Filter filter = new MovingAverageFilter(2, false, w);
         double[] result = filter.filter(v);
 
-        Assert.assertArrayEquals(expected, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertArrayEquals(expected, result, TimeSeriesPrecision.EPSILON);
     }
 }

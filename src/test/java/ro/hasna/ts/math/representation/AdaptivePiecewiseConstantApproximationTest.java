@@ -16,36 +16,34 @@
 package ro.hasna.ts.math.representation;
 
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.ExpectedException;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.exception.ArrayLengthIsTooSmallException;
 import ro.hasna.ts.math.type.MeanLastPair;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 
 public class AdaptivePiecewiseConstantApproximationTest {
-    @Rule
-    public ExpectedException thrown = ExpectedException.none();
 
     @Test
     public void testConstructor() {
-        thrown.expect(NumberIsTooSmallException.class);
-        thrown.expectMessage("0 is smaller than the minimum (1)");
-
-        new AdaptivePiecewiseConstantApproximation(0);
+        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> new AdaptivePiecewiseConstantApproximation(0));
+        assertThat(exception.getMessage()).contains("0 is smaller than the minimum (1)");
     }
 
     @Test
     public void testTransformMoreSegmentsThanValues() {
-        thrown.expect(ArrayLengthIsTooSmallException.class);
-        thrown.expectMessage("3 is smaller than the minimum (8)");
+        Throwable exception = assertThrows(ArrayLengthIsTooSmallException.class, () -> {
 
-        AdaptivePiecewiseConstantApproximation apca = new AdaptivePiecewiseConstantApproximation(4);
-        double[] v = {1, 2, 3};
+            AdaptivePiecewiseConstantApproximation apca = new AdaptivePiecewiseConstantApproximation(4);
+            double[] v = {1, 2, 3};
 
-        apca.transform(v);
+            apca.transform(v);
+        });
+        assertThat(exception.getMessage()).contains("3 is smaller than the minimum (8)");
     }
 
     @Test
@@ -55,12 +53,36 @@ public class AdaptivePiecewiseConstantApproximationTest {
 
         MeanLastPair[] result = apca.transform(v);
 
-        Assert.assertEquals(1, result[0].getMean(), TimeSeriesPrecision.EPSILON);
-        Assert.assertEquals(2, result[0].getLast());
-        Assert.assertEquals(4.5, result[1].getMean(), TimeSeriesPrecision.EPSILON);
-        Assert.assertEquals(4, result[1].getLast());
-        Assert.assertEquals(1, result[2].getMean(), TimeSeriesPrecision.EPSILON);
-        Assert.assertEquals(8, result[2].getLast());
+        Assertions.assertEquals(1, result[0].getMean(), TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(2, result[0].getLast());
+        Assertions.assertEquals(4.5, result[1].getMean(), TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(4, result[1].getLast());
+        Assertions.assertEquals(1, result[2].getMean(), TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(9, result[2].getLast());
+    }
+
+    @Test
+    public void testTransformOddLength() {
+        AdaptivePiecewiseConstantApproximation apca = new AdaptivePiecewiseConstantApproximation(2);
+        double[] v = {1, 1, 2, 3, 7};
+
+        MeanLastPair[] result = apca.transform(v);
+
+        Assertions.assertEquals(4, result[1].getMean(), TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(5, result[1].getLast());
+    }
+
+    @Test
+    public void testTransformWithEqualErrors() {
+        AdaptivePiecewiseConstantApproximation apca = new AdaptivePiecewiseConstantApproximation(3);
+        double[] v = {1, 1, 1, 1, 5, 9, 2, 2, 2, 2};
+
+        MeanLastPair[] result = apca.transform(v);
+
+        Assertions.assertEquals(4, result[0].getLast());
+        Assertions.assertEquals(7, result[1].getMean(), TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(6, result[1].getLast());
+        Assertions.assertEquals(10, result[2].getLast());
     }
 
     @Test
@@ -70,11 +92,11 @@ public class AdaptivePiecewiseConstantApproximationTest {
 
         MeanLastPair[] result = apca.transform(v);
 
-        Assert.assertEquals(1, result[0].getMean(), TimeSeriesPrecision.EPSILON);
-        Assert.assertEquals(2, result[0].getLast());
-        Assert.assertEquals(4.5, result[1].getMean(), TimeSeriesPrecision.EPSILON);
-        Assert.assertEquals(4, result[1].getLast());
-        Assert.assertEquals(1, result[2].getMean(), TimeSeriesPrecision.EPSILON);
-        Assert.assertEquals(8, result[2].getLast());
+        Assertions.assertEquals(1, result[0].getMean(), TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(2, result[0].getLast());
+        Assertions.assertEquals(4.5, result[1].getMean(), TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(4, result[1].getLast());
+        Assertions.assertEquals(1, result[2].getMean(), TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(9, result[2].getLast());
     }
 }

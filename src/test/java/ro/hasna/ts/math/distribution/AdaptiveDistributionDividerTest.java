@@ -15,17 +15,17 @@
  */
 package ro.hasna.ts.math.distribution;
 
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.normalization.ZNormalizer;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
 
 public class AdaptiveDistributionDividerTest {
     private AdaptiveDistributionDivider divider;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         double[][] trainingSet = {
                 {60.7, 96.05, 130.45, 151.3, 160.45, 162.55, 160.3, 138.8, 111.85, 79.6},
@@ -44,7 +44,7 @@ public class AdaptiveDistributionDividerTest {
         divider = new AdaptiveDistributionDivider(trainingSet, TimeSeriesPrecision.EPSILON);
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         divider = null;
     }
@@ -54,7 +54,7 @@ public class AdaptiveDistributionDividerTest {
         double[] expected = {-0.6468634085322369, 0.5037245662070147};
         double[] v = divider.getBreakpoints(3);
 
-        Assert.assertArrayEquals(expected, v, TimeSeriesPrecision.EPSILON);
+        Assertions.assertArrayEquals(expected, v, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -62,6 +62,6 @@ public class AdaptiveDistributionDividerTest {
         double[] expected = {-1.097189452816095, -0.18696880941804792, 0.6120418964169175};
         double[] v = divider.getBreakpoints(4);
 
-        Assert.assertArrayEquals(expected, v, TimeSeriesPrecision.EPSILON);
+        Assertions.assertArrayEquals(expected, v, TimeSeriesPrecision.EPSILON);
     }
 }

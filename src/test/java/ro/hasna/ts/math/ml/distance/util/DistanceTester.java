@@ -16,7 +16,7 @@
 package ro.hasna.ts.math.ml.distance.util;
 
 import org.apache.commons.math3.ml.distance.DistanceMeasure;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import ro.hasna.ts.math.ml.distance.GenericDistanceMeasure;
 import ro.hasna.ts.math.representation.GenericTransformer;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
@@ -116,10 +116,10 @@ public class DistanceTester {
         double bc = distance.compute(b, c);
         double ac = distance.compute(a, c);
 
-        Assert.assertEquals(ab, ba, TimeSeriesPrecision.EPSILON);
-        Assert.assertTrue(ab + bc >= ac);
-        Assert.assertTrue(ab + ac >= bc);
-        Assert.assertTrue(ac + bc >= ab);
+        Assertions.assertEquals(ab, ba, TimeSeriesPrecision.EPSILON);
+        Assertions.assertTrue(ab + bc >= ac);
+        Assertions.assertTrue(ab + ac >= bc);
+        Assertions.assertTrue(ac + bc >= ab);
     }
 
     public void testEquality() {
@@ -132,7 +132,7 @@ public class DistanceTester {
 
         double result = distance.compute(a, b);
 
-        Assert.assertEquals(0, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(0, result, TimeSeriesPrecision.EPSILON);
     }
 
     public void testOverflowAdditive() {
@@ -145,7 +145,7 @@ public class DistanceTester {
 
         double result = distance.compute(a, b, cutOffValue);
 
-        Assert.assertEquals(Double.POSITIVE_INFINITY, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(Double.POSITIVE_INFINITY, result, TimeSeriesPrecision.EPSILON);
     }
 
     public void testOverflowSquare() {
@@ -158,7 +158,7 @@ public class DistanceTester {
 
         double result = distance.compute(a, b, cutOffValue);
 
-        Assert.assertEquals(Double.POSITIVE_INFINITY, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(Double.POSITIVE_INFINITY, result, TimeSeriesPrecision.EPSILON);
     }
 
     public void testResultAdditive() {
@@ -171,7 +171,7 @@ public class DistanceTester {
 
         double result = distance.compute(a, b, cutOffValue);
 
-        Assert.assertEquals(expectedResult, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(expectedResult, result, TimeSeriesPrecision.EPSILON);
     }
 
     public void testResultSquare() {
@@ -184,6 +184,6 @@ public class DistanceTester {
 
         double result = distance.compute(a, b, cutOffValue);
 
-        Assert.assertEquals(expectedResult, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(expectedResult, result, TimeSeriesPrecision.EPSILON);
     }
 }

@@ -16,45 +16,45 @@
 package ro.hasna.ts.math.ml.distance;
 
 import org.apache.commons.math3.exception.OutOfRangeException;
-import org.junit.*;
-import org.junit.rules.ExpectedException;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.ml.distance.util.DistanceTester;
 import ro.hasna.ts.math.normalization.ZNormalizer;
+import ro.hasna.ts.math.util.FileUtil;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
 
 import java.util.Locale;
 import java.util.Scanner;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 
 public class LongestCommonSubsequenceDistanceTest {
-    @Rule
-    public ExpectedException thrown = ExpectedException.none();
     private LongestCommonSubsequenceDistance distance;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         distance = new LongestCommonSubsequenceDistance(0.25, 0.05);
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         distance = null;
     }
 
     @Test
     public void testConstructor1() {
-        thrown.expect(OutOfRangeException.class);
-        thrown.expectMessage("2 out of [0, 1] range");
-
-        new LongestCommonSubsequenceDistance(0.1, 2);
+        Throwable exception = assertThrows(OutOfRangeException.class, () -> new LongestCommonSubsequenceDistance(0.1, 2));
+        assertThat(exception.getMessage()).contains("2 out of [0, 1] range");
     }
 
     @Test
     public void testConstructor2() {
-        thrown.expect(OutOfRangeException.class);
-        thrown.expectMessage("-0.5 out of [0, 1] range");
-
-        new LongestCommonSubsequenceDistance(0.1, -0.5);
+        Throwable exception = assertThrows(OutOfRangeException.class, () -> new LongestCommonSubsequenceDistance(0.1, -0.5));
+        assertThat(exception.getMessage()).contains("-0.5 out of [0, 1] range");
     }
 
     @Test
@@ -85,7 +85,7 @@ public class LongestCommonSubsequenceDistanceTest {
         double result = distance.compute(a, b);
 
         // 1 - |{2,3,4,2,3, 3,3,2,3,3}| / 20
-        Assert.assertEquals(0.5, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(0.5, result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -97,7 +97,7 @@ public class LongestCommonSubsequenceDistanceTest {
         double result = tmp.compute(a, b);
 
         // 1 - |{2,3,4,2,3,1, 4,3,2,2,3,3,1}| / 20
-        Assert.assertEquals(0.35, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(0.35, result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -107,7 +107,7 @@ public class LongestCommonSubsequenceDistanceTest {
 
         double result = distance.compute(a, b);
 
-        Assert.assertEquals(1, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(1, result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -116,14 +116,14 @@ public class LongestCommonSubsequenceDistanceTest {
         int m = 128;
         ZNormalizer normalizer = new ZNormalizer();
 
-        Scanner dataScanner = new Scanner(getClass().getResourceAsStream("/data-100k.txt")).useLocale(Locale.ENGLISH);
+        Scanner dataScanner = new Scanner(FileUtil.data100k()).useLocale(Locale.ENGLISH);
         double[] data = new double[m];
         double[] copy = new double[m];
         for (int i = 0; i < m && dataScanner.hasNextDouble(); i++) {
             data[i] = dataScanner.nextDouble();
         }
 
-        Scanner queryScanner = new Scanner(getClass().getResourceAsStream("/query-128.txt")).useLocale(Locale.ENGLISH);
+        Scanner queryScanner = new Scanner(FileUtil.query128()).useLocale(Locale.ENGLISH);
         double[] query = new double[m];
         for (int i = 0; i < m && queryScanner.hasNextDouble(); i++) {
             query[i] = queryScanner.nextDouble();
@@ -154,7 +154,7 @@ public class LongestCommonSubsequenceDistanceTest {
 
 //        System.out.println("duration=" + duration);
 
-        Assert.assertEquals(93728, posMin);
-        Assert.assertEquals(0.5625, min, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(93728, posMin);
+        Assertions.assertEquals(0.5625, min, TimeSeriesPrecision.EPSILON);
     }
 }

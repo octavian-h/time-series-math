@@ -115,6 +115,8 @@ public class StampTransformer extends SelfJoinAbstractMatrixProfileTransformer {
             second.addValue(b[k]);
         }
         Complex[] transform = computeConvolutionUsingFft(a, i, b);
+        boolean constantA = findConstantWindows(a)[i];
+        boolean[] constantB = findConstantWindows(b);
         for (int j = 0; j < nb; j++) {
             if (j > 0) {
                 second.addValue(b[j + window - 1]);
@@ -125,7 +127,7 @@ public class StampTransformer extends SelfJoinAbstractMatrixProfileTransformer {
                 distanceProfile[j] = Double.POSITIVE_INFINITY;
             } else {
                 double productSum = transform[j + window - 1].getReal();
-                distanceProfile[j] = computeNormalizedDistance(productSum, first, second);
+                distanceProfile[j] = computeNormalizedDistance(productSum, first, second, constantA, constantB[j]);
             }
         }
     }

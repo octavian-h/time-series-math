@@ -17,40 +17,39 @@ package ro.hasna.ts.math.distribution;
 
 import org.apache.commons.math3.exception.NumberIsTooLargeException;
 import org.apache.commons.math3.exception.NumberIsTooSmallException;
-import org.junit.*;
-import org.junit.rules.ExpectedException;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 public class UniformDistributionDividerTest {
-    @Rule
-    public ExpectedException thrown = ExpectedException.none();
 
     private UniformDistributionDivider divider;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         divider = new UniformDistributionDivider(-1, 1);
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         divider = null;
     }
 
     @Test
     public void testConstructor() {
-        thrown.expect(NumberIsTooLargeException.class);
-        thrown.expectMessage("4 is larger than the maximum (3)");
-
-        new UniformDistributionDivider(4, 3);
+        Throwable exception = assertThrows(NumberIsTooLargeException.class, () -> new UniformDistributionDivider(4, 3));
+        assertThat(exception.getMessage()).contains("4 is larger than the maximum (3)");
     }
 
     @Test
     public void testGetBreakpointsWithException() {
-        thrown.expect(NumberIsTooSmallException.class);
-        thrown.expectMessage("1 is smaller than the minimum (2)");
-
-        divider.getBreakpoints(1);
+        Throwable exception = assertThrows(NumberIsTooSmallException.class, () -> divider.getBreakpoints(1));
+        assertThat(exception.getMessage()).contains("1 is smaller than the minimum (2)");
     }
 
     @Test
@@ -58,7 +57,7 @@ public class UniformDistributionDividerTest {
         double[] expected = {-1.0 / 3, 1.0 / 3};
         double[] v = divider.getBreakpoints(3);
 
-        Assert.assertArrayEquals(expected, v, TimeSeriesPrecision.EPSILON);
+        Assertions.assertArrayEquals(expected, v, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -66,6 +65,6 @@ public class UniformDistributionDividerTest {
         double[] expected = {-1.0 / 2, 0, 1.0 / 2};
         double[] v = divider.getBreakpoints(4);
 
-        Assert.assertArrayEquals(expected, v, TimeSeriesPrecision.EPSILON);
+        Assertions.assertArrayEquals(expected, v, TimeSeriesPrecision.EPSILON);
     }
 }

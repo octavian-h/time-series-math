@@ -16,21 +16,21 @@
 package ro.hasna.ts.math.representation;
 
 import org.apache.commons.math3.util.FastMath;
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 
 public class TesparDzCodingTest {
     private TesparDzCoding tesparDzCoding;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         tesparDzCoding = new TesparDzCoding();
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         tesparDzCoding = null;
     }
@@ -49,6 +49,6 @@ public class TesparDzCodingTest {
 
         int[] result = tesparDzCoding.transform(list);
 
-        Assert.assertArrayEquals(expected, result);
+        Assertions.assertArrayEquals(expected, result);
     }
 }

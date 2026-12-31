@@ -20,6 +20,7 @@ import org.apache.commons.math3.exception.NumberIsTooSmallException;
 import org.apache.commons.math3.transform.DftNormalization;
 import org.apache.commons.math3.transform.FastFourierTransformer;
 import org.apache.commons.math3.transform.TransformType;
+import org.apache.commons.math3.util.FastMath;
 import ro.hasna.ts.math.stat.BothWaySummaryStatistics;
 
 import java.io.Serializable;
@@ -37,6 +38,17 @@ public abstract class AbstractMatrixProfileTransformer implements Serializable {
     protected final int window;
     protected final double exclusionZonePercentage;
     protected final boolean useNormalization;
+    private Long seed;
+
+    /**
+     * Sets the seed for the random processing order, making intermediate results reproducible.
+     * Without a seed, every transformation uses a different order.
+     *
+     * @param seed the seed
+     */
+    public void setSeed(long seed) {
+        this.seed = seed;
+    }
 
     /**
      * Creates a new instance of this class with normalization enabled and an exclusion zone of 25%.
@@ -79,6 +91,8 @@ public abstract class AbstractMatrixProfileTransformer implements Serializable {
 
     private void computeFirstNormalizedDistanceProfileWithFft(double[] a, BothWaySummaryStatistics aStatistics, double[] b, BothWaySummaryStatistics bStatistics, int skip, int nb, double[] productSums, double[] distanceProfile) {
         Complex[] transform = computeConvolutionUsingFft(a, 0, b);
+        boolean constantA = findConstantWindows(a)[0];
+        boolean[] constantB = findConstantWindows(b);
         for (int j = skip; j < nb; j++) {
             if (j > skip) {
                 bStatistics.addValue(b[j + window - 1]);
@@ -86,7 +100,7 @@ public abstract class AbstractMatrixProfileTransformer implements Serializable {
             }
 
             productSums[j] = transform[j + window - 1].getReal();
-            distanceProfile[j] = computeNormalizedDistance(productSums[j], aStatistics, bStatistics);
+            distanceProfile[j] = computeNormalizedDistance(productSums[j], aStatistics, bStatistics, constantA, constantB[j]);
         }
     }
 
@@ -112,6 +126,8 @@ public abstract class AbstractMatrixProfileTransformer implements Serializable {
     }
 
     private void computeFirstNormalizedDistanceProfileWithProductSums(double[] a, BothWaySummaryStatistics first, double[] b, BothWaySummaryStatistics second, int skip, int nb, double[] productSums, double[] distanceProfile) {
+        boolean constantA = findConstantWindows(a)[0];
+        boolean[] constantB = findConstantWindows(b);
         for (int j = skip; j < nb; j++) {
             if (j > skip) {
                 second.addValue(b[j + window - 1]);
@@ -122,12 +138,37 @@ public abstract class AbstractMatrixProfileTransformer implements Serializable {
                 productSum += a[k] * b[k + j];
             }
             productSums[j] = productSum;
-            distanceProfile[j] = computeNormalizedDistance(productSums[j], first, second);
+            distanceProfile[j] = computeNormalizedDistance(productSums[j], first, second, constantA, constantB[j]);
         }
     }
 
-    protected double computeNormalizedDistance(double productSum, BothWaySummaryStatistics first, BothWaySummaryStatistics second) {
-        return 2.0 * window * (1 - (productSum - window * first.getMean() * second.getMean()) / (window * first.getStandardDeviation() * second.getStandardDeviation()));
+    /**
+     * The values are compared directly because the sliding statistics accumulate rounding errors.
+     *
+     * @return for every window start index, whether all the values from that window are equal
+     */
+    protected boolean[] findConstantWindows(double[] values) {
+        boolean[] result = new boolean[values.length - window + 1];
+        int run = 0;
+        for (int i = 0; i < values.length; i++) {
+            run = i > 0 && values[i] == values[i - 1] ? run + 1 : 1;
+            if (i >= window - 1) {
+                result[i - window + 1] = run >= window;
+            }
+        }
+        return result;
+    }
+
+    /**
+     * A constant window is normalized to zeros.
+     */
+    protected double computeNormalizedDistance(double productSum, BothWaySummaryStatistics first, BothWaySummaryStatistics second, boolean firstConstant, boolean secondConstant) {
+        if (firstConstant || secondConstant) {
+            return firstConstant && secondConstant ? 0 : window;
+        }
+        double distance = 2.0 * window * (1 - (productSum - window * first.getMean() * second.getMean()) / (window * first.getStandardDeviation() * second.getStandardDeviation()));
+        // rounding errors can produce a small negative value for identical windows
+        return FastMath.max(0, distance);
     }
 
     protected void computeFirstDistanceProfileWithProductSums(double[] a, double[] b, int skip, int nb, double[] distanceProfile) {
@@ -150,9 +191,10 @@ public abstract class AbstractMatrixProfileTransformer implements Serializable {
             indices[i] = i;
         }
 
-        Random random = ThreadLocalRandom.current();
-        for (int i = 0; i < n; i++) {
-            int k = random.nextInt(n);
+        Random random = seed == null ? ThreadLocalRandom.current() : new Random(seed);
+        // Fisher-Yates shuffle
+        for (int i = n - 1; i > 0; i--) {
+            int k = random.nextInt(i + 1);
             int aux = indices[i];
             indices[i] = indices[k];
             indices[k] = aux;

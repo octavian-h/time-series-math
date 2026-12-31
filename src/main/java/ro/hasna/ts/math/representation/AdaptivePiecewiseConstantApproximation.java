@@ -22,6 +22,7 @@ import ro.hasna.ts.math.exception.ArrayLengthIsTooSmallException;
 import ro.hasna.ts.math.type.MeanLastPair;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
 
+import java.util.Comparator;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -116,8 +117,17 @@ public class AdaptivePiecewiseConstantApproximation implements GenericTransforme
     private Segment createSegments(double[] values, int length) {
         Segment first = null, last = null;
         for (int i = 0; i < length - 1; i += 2) {
-            double mean = (values[i] + values[i + 1]) / 2;
-            Segment segment = new Segment(i, i + 2, mean, 2 * FastMath.abs(values[i] - mean));
+            Segment segment;
+            if (i + 3 == length) {
+                // odd length: the last segment takes three values
+                double mean = (values[i] + values[i + 1] + values[i + 2]) / 3;
+                double error = FastMath.abs(values[i] - mean) + FastMath.abs(values[i + 1] - mean)
+                        + FastMath.abs(values[i + 2] - mean);
+                segment = new Segment(i, length, mean, error);
+            } else {
+                double mean = (values[i] + values[i + 1]) / 2;
+                segment = new Segment(i, i + 2, mean, 2 * FastMath.abs(values[i] - mean));
+            }
             if (first == null) {
                 first = segment;
                 last = first;
@@ -131,8 +141,9 @@ public class AdaptivePiecewiseConstantApproximation implements GenericTransforme
     }
 
     private TreeSet<Segment> createSegmentsSet(double[] values, Segment first) {
-        TreeSet<Segment> map = new TreeSet<>((s1, s2) ->
-                Precision.compareTo(s1.errorWithNext, s2.errorWithNext, TimeSeriesPrecision.EPSILON));
+        // without a tie-breaker the set would drop segments with equal errors
+        TreeSet<Segment> map = new TreeSet<>(Comparator.comparingDouble((Segment s) -> s.errorWithNext)
+                .thenComparingInt(s -> s.start));
 
         Segment current = first;
         while (current.next != null) {

@@ -15,10 +15,10 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.ml.distance.util.DistanceTester;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
 
@@ -26,30 +26,30 @@ import ro.hasna.ts.math.util.TimeSeriesPrecision;
 public class RealSequenceEditDistanceTest {
     private RealSequenceEditDistance distance;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         distance = new RealSequenceEditDistance();
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         distance = null;
     }
 
     @Test
-    public void testTriangleInequality() throws Exception {
+    public void testTriangleInequality() {
         new DistanceTester().withGenericDistanceMeasure(distance)
                 .testTriangleInequality();
     }
 
     @Test
-    public void testEquality() throws Exception {
+    public void testEquality() {
         new DistanceTester().withGenericDistanceMeasure(distance)
                 .testEquality();
     }
 
     @Test
-    public void testOverflow() throws Exception {
+    public void testOverflow() {
         new DistanceTester().withGenericDistanceMeasure(distance)
                 .withVectorLength(128)
                 .withCutOffValue(2)
@@ -64,7 +64,7 @@ public class RealSequenceEditDistanceTest {
         double result = distance.compute(a, b);
 
         // 3-d, 4-i, 4-3-r, 8-d, 8-i, 7-6-r
-        Assert.assertEquals(6, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(6, result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -75,6 +75,6 @@ public class RealSequenceEditDistanceTest {
         double result = distance.compute(a, b);
 
         // 100-i, 101-i, 3-d
-        Assert.assertEquals(3, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(3, result, TimeSeriesPrecision.EPSILON);
     }
 }

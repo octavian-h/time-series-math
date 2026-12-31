@@ -15,8 +15,8 @@
  */
 package ro.hasna.ts.math.representation;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.normalization.ZNormalizer;
 
 
@@ -37,7 +37,7 @@ public class SymbolicAggregateApproximationTest {
         SymbolicAggregateApproximation sax = new SymbolicAggregateApproximation(new PiecewiseAggregateApproximation(9), new ZNormalizer(), breakpoints);
         int[] result = sax.transform(list);
 
-        Assert.assertArrayEquals(expected, result);
+        Assertions.assertArrayEquals(expected, result);
     }
 
     @Test
@@ -55,7 +55,7 @@ public class SymbolicAggregateApproximationTest {
         SymbolicAggregateApproximation sax = new SymbolicAggregateApproximation(8, breakpoints);
         int[] result = sax.transform(list);
 
-        Assert.assertArrayEquals(expected, result);
+        Assertions.assertArrayEquals(expected, result);
     }
 
     @Test
@@ -73,6 +73,6 @@ public class SymbolicAggregateApproximationTest {
         double[] first = normalizer.normalize(paa.transform(list));
         double[] second = paa.transform(normalizer.normalize(list));
 
-        Assert.assertArrayEquals(first, second, 0.01);
+        Assertions.assertArrayEquals(first, second, 0.01);
     }
 }

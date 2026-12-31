@@ -15,8 +15,8 @@
  */
 package ro.hasna.ts.math.type;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 
 public class SaxPairTest {
@@ -25,7 +25,7 @@ public class SaxPairTest {
     public void testGetters() {
         SaxPair pair = new SaxPair(10, 20);
 
-        Assert.assertEquals(10, pair.getSymbol());
-        Assert.assertEquals(20, pair.getAlphabetSize());
+        Assertions.assertEquals(10, pair.getSymbol());
+        Assertions.assertEquals(20, pair.getAlphabetSize());
     }
 }

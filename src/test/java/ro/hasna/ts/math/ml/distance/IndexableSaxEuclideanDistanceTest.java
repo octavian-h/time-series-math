@@ -15,10 +15,10 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.ml.distance.util.DistanceTester;
 import ro.hasna.ts.math.representation.IndexableSymbolicAggregateApproximation;
 import ro.hasna.ts.math.type.SaxPair;
@@ -31,20 +31,20 @@ public class IndexableSaxEuclideanDistanceTest {
     private IndexableSaxEuclideanDistance distance;
     private IndexableSymbolicAggregateApproximation isax;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         isax = new IndexableSymbolicAggregateApproximation(8, new int[]{2, 2, 2, 4, 2, 2, 2, 2});
         distance = new IndexableSaxEuclideanDistance(isax);
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         distance = null;
         isax = null;
     }
 
     @Test
-    public void testTriangleInequality() throws Exception {
+    public void testTriangleInequality() {
         new DistanceTester().withGenericDistanceMeasure(distance, isax)
                 .testTriangleInequality();
     }
@@ -67,7 +67,7 @@ public class IndexableSaxEuclideanDistanceTest {
 
         double result = distance.compute(isax.transform(a), isax.transform(b));
 
-        Assert.assertEquals(0, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(0, result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -86,7 +86,7 @@ public class IndexableSaxEuclideanDistanceTest {
 
         double result = distance.compute(a, b, Double.POSITIVE_INFINITY);
 
-        Assert.assertEquals(0, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(0, result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -105,6 +105,6 @@ public class IndexableSaxEuclideanDistanceTest {
 
         double result = distance.compute(a, b, 1);
 
-        Assert.assertEquals(Double.POSITIVE_INFINITY, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(Double.POSITIVE_INFINITY, result, TimeSeriesPrecision.EPSILON);
     }
 }

@@ -15,8 +15,8 @@
  */
 package ro.hasna.ts.math.type;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
 
 
@@ -26,7 +26,7 @@ public class MeanLastPairTest {
     public void testGetters() {
         MeanLastPair pair = new MeanLastPair(10.0, 20);
 
-        Assert.assertEquals(10.0, pair.getMean(), TimeSeriesPrecision.EPSILON);
-        Assert.assertEquals(20, pair.getLast());
+        Assertions.assertEquals(10.0, pair.getMean(), TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(20, pair.getLast());
     }
 }

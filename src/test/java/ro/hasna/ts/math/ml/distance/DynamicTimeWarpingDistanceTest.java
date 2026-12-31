@@ -16,45 +16,59 @@
 package ro.hasna.ts.math.ml.distance;
 
 import org.apache.commons.math3.exception.OutOfRangeException;
-import org.junit.*;
-import org.junit.rules.ExpectedException;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.ml.distance.util.DistanceTester;
 import ro.hasna.ts.math.normalization.ZNormalizer;
+import ro.hasna.ts.math.util.FileUtil;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
 
 import java.util.Locale;
 import java.util.Scanner;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 
 public class DynamicTimeWarpingDistanceTest {
-    @Rule
-    public ExpectedException thrown = ExpectedException.none();
     private DynamicTimeWarpingDistance distance;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         distance = new DynamicTimeWarpingDistance();
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         distance = null;
     }
 
     @Test
     public void testConstructor1() {
-        thrown.expect(OutOfRangeException.class);
-        thrown.expectMessage("2 out of [0, 1] range");
-
-        new DynamicTimeWarpingDistance(2, null);
+        Throwable exception = assertThrows(OutOfRangeException.class, () -> new DynamicTimeWarpingDistance(2, null));
+        assertThat(exception.getMessage()).contains("2 out of [0, 1] range");
     }
 
     @Test
     public void testConstructor2() {
-        thrown.expect(OutOfRangeException.class);
-        thrown.expectMessage("-0.5 out of [0, 1] range");
+        Throwable exception = assertThrows(OutOfRangeException.class, () -> new DynamicTimeWarpingDistance(-0.5, null));
+        assertThat(exception.getMessage()).contains("-0.5 out of [0, 1] range");
+    }
 
-        new DynamicTimeWarpingDistance(-0.5, null);
+    @Test
+    public void testShortSeries() {
+        double[] v = {1, 2};
+
+        Assertions.assertEquals(0, distance.compute(v, v), TimeSeriesPrecision.EPSILON);
+    }
+
+    @Test
+    public void testBandWiderThanSeries() {
+        DynamicTimeWarpingDistance fullBand = new DynamicTimeWarpingDistance(1, null);
+
+        Assertions.assertEquals(1, fullBand.compute(new double[]{1, 2, 3}, new double[]{1, 2, 4}), TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -78,7 +92,7 @@ public class DynamicTimeWarpingDistanceTest {
     }
 
     @Test
-    public void testResult() throws Exception {
+    public void testResult() {
         new DistanceTester().withGenericDistanceMeasure(distance)
                 .withVectorLength(128)
                 .withCutOffValue(3)
@@ -93,7 +107,7 @@ public class DynamicTimeWarpingDistanceTest {
 
         double result = distance.compute(a, b);
 
-        Assert.assertEquals(0, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(0, result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -102,14 +116,14 @@ public class DynamicTimeWarpingDistanceTest {
         int m = 128;
         ZNormalizer normalizer = new ZNormalizer();
 
-        Scanner dataScanner = new Scanner(getClass().getResourceAsStream("/data-1m.txt")).useLocale(Locale.ENGLISH);
+        Scanner dataScanner = new Scanner(FileUtil.data1m()).useLocale(Locale.ENGLISH);
         double[] data = new double[m];
         double[] copy = new double[m];
         for (int i = 0; i < m && dataScanner.hasNextDouble(); i++) {
             data[i] = dataScanner.nextDouble();
         }
 
-        Scanner queryScanner = new Scanner(getClass().getResourceAsStream("/query-128.txt")).useLocale(Locale.ENGLISH);
+        Scanner queryScanner = new Scanner(FileUtil.query128()).useLocale(Locale.ENGLISH);
         double[] query = new double[m];
         for (int i = 0; i < m && queryScanner.hasNextDouble(); i++) {
             query[i] = queryScanner.nextDouble();
@@ -140,7 +154,7 @@ public class DynamicTimeWarpingDistanceTest {
 
 //        System.out.println("duration=" + duration);
 
-        Assert.assertEquals(756561, posMin);
-        Assert.assertEquals(3.775620905705185, min, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(756561, posMin);
+        Assertions.assertEquals(3.775620905705185, min, TimeSeriesPrecision.EPSILON);
     }
 }

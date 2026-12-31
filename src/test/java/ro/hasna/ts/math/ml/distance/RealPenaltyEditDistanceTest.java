@@ -15,10 +15,10 @@
  */
 package ro.hasna.ts.math.ml.distance;
 
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.ml.distance.util.DistanceTester;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
 
@@ -26,30 +26,30 @@ import ro.hasna.ts.math.util.TimeSeriesPrecision;
 public class RealPenaltyEditDistanceTest {
     private RealPenaltyEditDistance distance;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         distance = new RealPenaltyEditDistance();
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         distance = null;
     }
 
     @Test
-    public void testTriangleInequality() throws Exception {
+    public void testTriangleInequality() {
         new DistanceTester().withGenericDistanceMeasure(distance)
                 .testTriangleInequality();
     }
 
     @Test
-    public void testEquality() throws Exception {
+    public void testEquality() {
         new DistanceTester().withGenericDistanceMeasure(distance)
                 .testEquality();
     }
 
     @Test
-    public void testOverflow() throws Exception {
+    public void testOverflow() {
         new DistanceTester().withGenericDistanceMeasure(distance)
                 .withVectorLength(128)
                 .withCutOffValue(2)
@@ -63,7 +63,7 @@ public class RealPenaltyEditDistanceTest {
 
         double result = distance.compute(a, b);
 
-        Assert.assertEquals(11, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(11, result, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -73,6 +73,6 @@ public class RealPenaltyEditDistanceTest {
 
         double result = distance.compute(a, b);
 
-        Assert.assertEquals(198, result, TimeSeriesPrecision.EPSILON);
+        Assertions.assertEquals(198, result, TimeSeriesPrecision.EPSILON);
     }
 }

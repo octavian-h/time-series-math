@@ -16,38 +16,30 @@
 package ro.hasna.ts.math.filter;
 
 import org.apache.commons.math3.exception.OutOfRangeException;
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.ExpectedException;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class ExponentialMovingAverageFilterTest {
 
-    @Rule
-    public ExpectedException thrown = ExpectedException.none();
-
     @Test
     public void testConstructor1() {
-        thrown.expect(OutOfRangeException.class);
-        thrown.expectMessage("2 out of (0, 1) range");
-
-        new ExponentialMovingAverageFilter(2);
+        Throwable exception = assertThrows(OutOfRangeException.class, () -> new ExponentialMovingAverageFilter(2));
+        assertThat(exception.getMessage()).contains("2 out of (0, 1) range");
     }
 
     @Test
     public void testConstructor2() {
-        thrown.expect(OutOfRangeException.class);
-        thrown.expectMessage("0 out of (0, 1) range");
-
-        new ExponentialMovingAverageFilter(0);
+        Throwable exception = assertThrows(OutOfRangeException.class, () -> new ExponentialMovingAverageFilter(0));
+        assertThat(exception.getMessage()).contains("0 out of (0, 1) range");
     }
 
     @Test
     public void testConstructor3() {
-        thrown.expect(OutOfRangeException.class);
-        thrown.expectMessage("1 out of (0, 1) range");
-
-        new ExponentialMovingAverageFilter(1);
+        Throwable exception = assertThrows(OutOfRangeException.class, () -> new ExponentialMovingAverageFilter(1));
+        assertThat(exception.getMessage()).contains("1 out of (0, 1) range");
     }
 
     @Test
@@ -58,6 +50,6 @@ public class ExponentialMovingAverageFilterTest {
         Filter filter = new ExponentialMovingAverageFilter(0.8);
         double[] result = filter.filter(v);
 
-        Assert.assertArrayEquals(expected, result, 0.01);
+        Assertions.assertArrayEquals(expected, result, 0.01);
     }
 }

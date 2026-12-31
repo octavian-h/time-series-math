@@ -16,23 +16,20 @@
 package ro.hasna.ts.math.normalization;
 
 import org.apache.commons.math3.exception.NumberIsTooLargeException;
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.ExpectedException;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ro.hasna.ts.math.util.TimeSeriesPrecision;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 
 public class MinMaxNormalizerTest {
-    @Rule
-    public ExpectedException thrown = ExpectedException.none();
 
     @Test
     public void testConstructor() {
-        thrown.expect(NumberIsTooLargeException.class);
-        thrown.expectMessage("4 is larger than the maximum (3)");
-
-        new MinMaxNormalizer(4, 3);
+        Throwable exception = assertThrows(NumberIsTooLargeException.class, () -> new MinMaxNormalizer(4, 3));
+        assertThat(exception.getMessage()).contains("4 is larger than the maximum (3)");
     }
 
     @Test
@@ -43,7 +40,7 @@ public class MinMaxNormalizerTest {
 
         double[] out = normalizer.normalize(v);
 
-        Assert.assertArrayEquals(expected, out, TimeSeriesPrecision.EPSILON);
+        Assertions.assertArrayEquals(expected, out, TimeSeriesPrecision.EPSILON);
     }
 
     @Test
@@ -54,6 +51,13 @@ public class MinMaxNormalizerTest {
 
         double[] out = normalizer.normalize(v);
 
-        Assert.assertArrayEquals(expected, out, TimeSeriesPrecision.EPSILON);
+        Assertions.assertArrayEquals(expected, out, TimeSeriesPrecision.EPSILON);
+    }
+
+    @Test
+    public void testNormalizeConstantSeries() {
+        double[] out = new MinMaxNormalizer(-1, 1).normalize(new double[]{3, 3});
+
+        Assertions.assertArrayEquals(new double[]{-1, -1}, out, 0);
     }
 }
