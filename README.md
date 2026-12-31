@@ -1,8 +1,8 @@
 # Time Series Math Library #
 
-[![Build Status](https://app.travis-ci.com/octavian-h/time-series-math.svg?branch=master)](https://app.travis-ci.com/github/octavian-h/time-series-math)
+[![Build Status](https://github.com/octavian-h/time-series-math/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/octavian-h/time-series-math/actions/workflows/build.yml)
 [![Coverage Status](https://coveralls.io/repos/github/octavian-h/time-series-math/badge.svg?branch=master)](https://coveralls.io/github/octavian-h/time-series-math?branch=master)
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/ro.hasna.ts/time-series-math/badge.svg)](https://maven-badges.herokuapp.com/maven-central/ro.hasna.ts/time-series-math)
+[![Maven Central](https://img.shields.io/maven-central/v/ro.hasna.ts/time-series-math)](https://central.sonatype.com/artifact/ro.hasna.ts/time-series-math)
 
 ## Overview ##
 The goal of this library is to provide optimised algorithms for time-series analysis and signal processing.
